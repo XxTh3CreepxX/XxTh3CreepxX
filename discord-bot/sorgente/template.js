@@ -11,7 +11,7 @@ import { DurableObject } from 'cloudflare:workers';
 //   SITE_URL            testo   facoltativo, default https://pluginista.it
 const WIKI = __WIKI__;
 const GUILD = '1579490141641113661';
-const CH = { benvenuto:'1579490142220066989', wiki:'1579494788233691277', ticket:'1579494773155430480', staff:'1579494802402058250', cerco:'1579494884862066770', offro:'1579494904965632191', verifica:'1579490142220066991', regole:'1579490423276310690', annunci:'1579490142220066990' };
+const CH = { generale:'1579490142698209391', benvenuto:'1579490142220066989', wiki:'1579494788233691277', ticket:'1579494773155430480', staff:'1579494802402058250', cerco:'1579494884862066770', offro:'1579494904965632191', verifica:'1579490142220066991', regole:'1579490423276310690', annunci:'1579490142220066990' };
 const WIKI_PANEL='1579903898666274827';
 const STAFF_ROLE_NAMES = ['Admin','Moderatori'];
 const IMG = 'https://raw.githubusercontent.com/XxTh3CreepxX/XxTh3CreepxX/2f3bfefb907a79fab9176849c8ef3c1f0ac45035/discord-assets/';
@@ -293,6 +293,50 @@ async function setup(env){
   return out.join('\n');
 }
 
+// ---------- messaggi fissi dei canali (pubblicati dal bot, aggiornabili con /canali) ----------
+const BANNER=n=>({color:GREEN,image:{url:IMG+n+'.png'}});
+const CHANNEL_POSTS={
+  regole:{ch:CH.regole,embeds:[BANNER('regole'),{color:GREEN,title:'📜 Regolamento del server',description:'Restando nel server accetti queste regole. Lo staff può avvisare, silenziare o espellere chi non le rispetta.',fields:[
+    {name:'👤 1 · Età minima',value:'Il server è riservato a chi ha almeno **14 anni**.'},
+    {name:'🤝 2 · Rispetto',value:'Vietati insulti, discriminazioni, minacce, contenuti sessuali o violenti.'},
+    {name:'⛔ 3 · Niente spam',value:`Vietati spam, flood, pubblicità non richiesta e link sospetti. I servizi si propongono solo in <#${CH.offro}>.`},
+    {name:'💶 4 · Pagamenti',value:'Pluginista **non gestisce pagamenti né chat** tra utenti. Pagare in anticipo a sconosciuti è a tuo rischio: preferisci acconti e lavori a tappe.'},
+    {name:'🛡️ 5 · Riconosci lo staff',value:`Lo staff non chiede mai soldi, non vende salti di coda o badge e non ti scrive per primo in privato. Chi lo fa è un truffatore: segnalalo in <#${CH.ticket}>.`},
+    {name:'🛠️ 6 · Solo lavori tecnici',value:'Qui si parla di plugin, sviluppo, configurazione server e network. Build e grafiche non sono trattate.'},
+    {name:'🔒 7 · Privacy',value:'Non pubblicare dati personali tuoi o di altri: indirizzi, numeri di telefono, password, documenti.'},
+    {name:'📜 8 · Regole di Discord',value:'Valgono anche i [Termini di servizio](https://discord.com/terms) e le [Linee guida della community](https://discord.com/guidelines) di Discord.'}],
+    footer:FOOT('lo staff non chiede mai soldi')}]},
+  benvenuto:{ch:CH.benvenuto,embeds:[BANNER('benvenuto'),{color:GREEN,title:'👋 Benvenuto nella community ufficiale di Pluginista',description:'Pluginista mette in contatto chi ha bisogno di un lavoro tecnico su Minecraft con professionisti affidabili: **pluginner, developer, configurazione server e network**.\n\nQui puoi chiedere aiuto, trovare un professionista o proporre i tuoi servizi.',fields:[
+    {name:'📚 Da dove iniziare',value:`**1.** Leggi le <#${CH.regole}>\n**2.** Scopri come riconoscere lo staff in <#${CH.verifica}>\n**3.** Segui le novità in <#${CH.annunci}>`},
+    {name:'💬 Community',value:`<#${CH.generale}> chiacchiere libere\n<#${CH.cerco}> cerca un professionista\n<#${CH.offro}> proponi i tuoi servizi`,inline:true},
+    {name:'🎫 Supporto',value:`<#${CH.wiki}> domande veloci\n<#${CH.ticket}> supporto privato\nsupport@pluginista.it`,inline:true}],
+    footer:FOOT('lo staff non chiede mai soldi')}]},
+  annunci:{ch:CH.annunci,embeds:[BANNER('annunci'),{color:GREEN,title:'📢 Questo è l\'unico canale ufficiale di Pluginista',description:'Lo staff **non chiede mai soldi**, **non vende salti di coda** e **non scrive per primo in privato**.',fields:[
+    {name:'📧 Supporto',value:'support@pluginista.it',inline:true},
+    {name:'🚨 Segnala una truffa',value:`Apri un ticket in <#${CH.ticket}> oppure scrivi a support@pluginista.it`,inline:true},
+    {name:'📶 Resta aggiornato',value:'Le novità ufficiali arrivano solo in questo canale. Messaggi che dicono di parlare a nome di Pluginista altrove vanno verificati qui.'}],
+    footer:FOOT('lo staff non chiede mai soldi')}]},
+  verifica:{ch:CH.verifica,embeds:[{...BANNER('verifica-staff'),color:GOLD},{color:GOLD,title:'🛡️ Come riconoscere lo staff vero',description:'Le truffe partono quasi sempre da finti account dello staff. Prima di fidarti di qualcuno controlla questi punti.',fields:[
+    {name:'✅ Lo staff vero',value:'• Ha il ruolo **Admin** (verde) o **Moderatori** (giallo) in questo server\n• Compare nella lista membri sotto quei ruoli\n• Risponde nei canali pubblici o nei ticket',inline:true},
+    {name:'⛔ Lo staff non fa mai',value:'• Chiedere soldi, ricariche, gift card o crypto\n• Vendere salti di coda, verifiche o badge\n• Scriverti per primo in privato\n• Chiederti password o codici',inline:true},
+    {name:'🔎 Come controllare',value:'Clicca sul nome della persona e guarda i suoi ruoli in questo server. Un nome come "Pluginista Staff" non basta: conta solo il ruolo. Oppure usa **/verifica-staff**.'},
+    {name:'🚨 Hai un dubbio?',value:`Non pagare nulla. Apri un ticket in <#${CH.ticket}> oppure scrivi a support@pluginista.it.`}],
+    footer:FOOT('lo staff non chiede mai soldi')}]},
+};
+async function publishChannels(env){
+  const me=await (await bot(env,'/users/@me')).json();
+  const out=[];
+  for(const [k,p] of Object.entries(CHANNEL_POSTS)){
+    const list=await (await bot(env,`/channels/${p.ch}/messages?limit=20`)).json().catch(()=>[]);
+    const mine=Array.isArray(list)?list.find(m=>m.author?.id===me.id&&m.embeds?.length===2&&m.embeds[1]?.title===p.embeds[1].title):null;
+    const body={embeds:p.embeds,allowed_mentions:{parse:[]}};
+    const r=mine?await bot(env,`/channels/${p.ch}/messages/${mine.id}`,'PATCH',body):await bot(env,`/channels/${p.ch}/messages`,'POST',body);
+    const j=await r.json().catch(()=>({}));
+    out.push(`${k}: ${r.status} ${mine?'aggiornato':'pubblicato'}${r.ok?' id '+j.id:' '+JSON.stringify(j).slice(0,200)}`);
+  }
+  return out.join('\n');
+}
+
 // ---------- Gateway: presenza online + benvenuto ----------
 const GW_URL='https://gateway.discord.gg/?v=10&encoding=json';
 const INTENTS=1|2; // GUILDS + GUILD_MEMBERS (Server Members Intent attivo nel Developer Portal)
@@ -367,6 +411,10 @@ export default {
     if(req.method==='GET'&&url.pathname==='/setup'){
       if(!env.SETUP_KEY||url.searchParams.get('key')!==env.SETUP_KEY)return new Response('Chiave non valida',{status:403});
       return new Response(await setup(env),{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+    if(req.method==='GET'&&url.pathname==='/canali'){
+      if(!env.SETUP_KEY||url.searchParams.get('key')!==env.SETUP_KEY)return new Response('Chiave non valida',{status:403});
+      return new Response(await publishChannels(env),{headers:{'Content-Type':'text/plain; charset=utf-8'}});
     }
     if(req.method==='GET'&&url.pathname==='/gateway'){
       if(!env.SETUP_KEY||url.searchParams.get('key')!==env.SETUP_KEY)return new Response('Chiave non valida',{status:403});
