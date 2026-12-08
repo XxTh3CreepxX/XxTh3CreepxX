@@ -12,8 +12,8 @@ import { DurableObject } from 'cloudflare:workers';
 const WIKI = {
  "index": {
   "color": 1149519,
-  "title": "📚 Wiki di Pluginista",
-  "description": "Tutte le risposte su sito, account, sicurezza, pagamenti e server, divise in **11 capitoli**.\nPremi un pulsante qui sotto per saltare al capitolo. In fondo a ogni capitolo trovi i pulsanti per tornare qui o andare avanti.\n\n🧩 **1.** Pluginista in breve · 7 domande\n👤 **2.** Account e registrazione · 8 domande\n🔐 **3.** Sicurezza dell'account · 7 domande\n🔎 **4.** Cercare un professionista · 6 domande\n🛠️ **5.** Offrire i tuoi servizi · 8 domande\n⛏️ **6.** Verifica Minecraft · 6 domande\n🤝 **7.** Collaborazioni e recensioni · 6 domande\n💶 **8.** Pagamenti e truffe · 7 domande\n⚖️ **9.** Segnalazioni, sanzioni e ricorsi · 6 domande\n💬 **10.** Il server Discord · 8 domande\n📮 **11.** Contatti e supporto · 4 domande\n\nNon trovi la tua risposta? Apri un ticket in <#1579494773155430480>.",
+  "title": "<:pl_wiki:1579907931875573831> Wiki di Pluginista",
+  "description": "Tutte le risposte su sito, account, sicurezza, pagamenti e server, divise in **11 capitoli**.\nPremi un pulsante qui sotto per saltare al capitolo. In fondo a ogni capitolo trovi i pulsanti per tornare qui o andare avanti.\n\n<:pluginista:1579907862442942575> **1.** Pluginista in breve · 7 domande\n<:pl_profilo:1579907960241393804> **2.** Account e registrazione · 8 domande\n<:pl_sicurezza:1579908107578900660> **3.** Sicurezza dell'account · 7 domande\n<:pl_cerca:1579907950972240022> **4.** Cercare un professionista · 6 domande\n<:pl_servizi:1579908203133673534> **5.** Offrire i tuoi servizi · 8 domande\n<:pl_minecraft:1579908174713069758> **6.** Verifica Minecraft · 6 domande\n<:pl_collab:1579908212457734145> **7.** Collaborazioni e recensioni · 6 domande\n<:pl_pagamenti:1579908097743528008> **8.** Pagamenti e truffe · 7 domande\n<:pl_sanzioni:1579908241436188884> **9.** Segnalazioni, sanzioni e ricorsi · 6 domande\n<:pl_discord:1579908281437261885> **10.** Il server Discord · 8 domande\n<:pl_contatti:1579908291843326134> **11.** Contatti e supporto · 4 domande\n\nNon trovi la tua risposta? Apri un ticket in <#1579494773155430480>.",
   "footer": {
    "text": "Pluginista · Lo staff non chiede mai soldi"
   }
@@ -21,34 +21,34 @@ const WIKI = {
  "embeds": [
   {
    "color": 1149519,
-   "title": "🧩 1 · Pluginista in breve",
+   "title": "<:pluginista:1579907862442942575> 1 · Pluginista in breve",
    "fields": [
     {
-     "name": "❔ Che cos'è Pluginista?",
+     "name": "<:pl_domanda:1579907941329277030> Che cos'è Pluginista?",
      "value": "Un sito italiano che mette in contatto chi ha un server Minecraft con professionisti tecnici: **Pluginner** e **Developer**."
     },
     {
-     "name": "❔ Di quali lavori si occupa?",
+     "name": "<:pl_domanda:1579907941329277030> Di quali lavori si occupa?",
      "value": "Solo lavori tecnici: plugin, sviluppo, configurazione di server e network. **Build e grafiche non sono trattate**, né sul sito né qui."
     },
     {
-     "name": "❔ Chi sono i Pluginner?",
+     "name": "<:pl_domanda:1579907941329277030> Chi sono i Pluginner?",
      "value": "Chi installa, configura e combina plugin esistenti per far funzionare un server."
     },
     {
-     "name": "❔ Chi sono i Developer?",
+     "name": "<:pl_domanda:1579907941329277030> Chi sono i Developer?",
      "value": "Chi scrive codice su misura: plugin nuovi, modifiche, integrazioni e sistemi personalizzati."
     },
     {
-     "name": "❔ Il sito è gratuito?",
+     "name": "<:pl_domanda:1579907941329277030> Il sito è gratuito?",
      "value": "Sì. Cercare, pubblicare un'inserzione e inviare richieste non costa nulla. Nessuno può farti pagare per essere approvato prima o per avere un badge."
     },
     {
-     "name": "❔ Pluginista è un sito ufficiale di Minecraft?",
+     "name": "<:pl_domanda:1579907941329277030> Pluginista è un sito ufficiale di Minecraft?",
      "value": "No. Pluginista non è affiliato a Mojang o Microsoft. Minecraft e i suoi marchi appartengono ai rispettivi titolari."
     },
     {
-     "name": "❔ Quando apre il sito?",
+     "name": "<:pl_domanda:1579907941329277030> Quando apre il sito?",
      "value": "Le registrazioni apriranno con il lancio ufficiale. Data e novità arrivano solo in <#1579490142220066990>."
     }
    ],
@@ -58,38 +58,38 @@ const WIKI = {
   },
   {
    "color": 1149519,
-   "title": "👤 2 · Account e registrazione",
+   "title": "<:pl_profilo:1579907960241393804> 2 · Account e registrazione",
    "fields": [
     {
-     "name": "❔ Come mi registro?",
+     "name": "<:pl_domanda:1579907941329277030> Come mi registro?",
      "value": "Dalla pagina **Registrazione** del sito, quando saranno aperte. Ti servono un'email valida e una password sicura."
     },
     {
-     "name": "❔ C'è un'età minima?",
+     "name": "<:pl_domanda:1579907941329277030> C'è un'età minima?",
      "value": "Sì: servono almeno **14 anni**, sia sul sito sia su questo server."
     },
     {
-     "name": "❔ Non mi arriva l'email di conferma",
+     "name": "<:pl_domanda:1579907941329277030> Non mi arriva l'email di conferma",
      "value": "Controlla spam e promozioni e aspetta qualche minuto. Dalla dashboard puoi chiederne una nuova. Le email ufficiali arrivano solo da indirizzi **@pluginista.it**."
     },
     {
-     "name": "❔ Ho dimenticato la password",
+     "name": "<:pl_domanda:1579907941329277030> Ho dimenticato la password",
      "value": "Usa **Recupera password** nella pagina di accesso: ricevi un link per sceglierne una nuova."
     },
     {
-     "name": "❔ Posso cambiare email o password?",
+     "name": "<:pl_domanda:1579907941329277030> Posso cambiare email o password?",
      "value": "Sì, dalla sezione **Sicurezza** della dashboard. Per confermare ti viene chiesta la password attuale."
     },
     {
-     "name": "❔ Posso cambiare nickname?",
+     "name": "<:pl_domanda:1579907941329277030> Posso cambiare nickname?",
      "value": "Sì, dalla dashboard. Se hai verificato Minecraft e cambi nome nel gioco, puoi riverificarlo (vedi il capitolo Verifica Minecraft)."
     },
     {
-     "name": "❔ Posso avere più account?",
+     "name": "<:pl_domanda:1579907941329277030> Posso avere più account?",
      "value": "No: un account a persona. Gli account multipli usati per recensioni o per aggirare un ban vengono controllati e possono essere bloccati."
     },
     {
-     "name": "❔ Voglio cancellare il mio account o i miei dati",
+     "name": "<:pl_domanda:1579907941329277030> Voglio cancellare il mio account o i miei dati",
      "value": "Scrivi a **privacy@pluginista.it** dall'email del tuo account."
     }
    ],
@@ -99,34 +99,34 @@ const WIKI = {
   },
   {
    "color": 15779402,
-   "title": "🔐 3 · Sicurezza dell'account",
+   "title": "<:pl_sicurezza:1579908107578900660> 3 · Sicurezza dell'account",
    "fields": [
     {
-     "name": "❔ Come proteggo il mio account?",
+     "name": "<:pl_domanda:1579907941329277030> Come proteggo il mio account?",
      "value": "Usa una password lunga e solo tua, attiva la **verifica in due passaggi** e non condividere mai codici."
     },
     {
-     "name": "❔ Cos'è la verifica in due passaggi?",
+     "name": "<:pl_domanda:1579907941329277030> Cos'è la verifica in due passaggi?",
      "value": "Oltre alla password ti chiede un codice da un'app autenticatore. La attivi da **Dashboard → Sicurezza**, insieme ai codici di recupero."
     },
     {
-     "name": "❔ Cosa sono le passkey?",
+     "name": "<:pl_domanda:1579907941329277030> Cosa sono le passkey?",
      "value": "Un modo più comodo per accedere con impronta, volto o PIN del dispositivo. Si aggiungono dopo aver attivato la verifica in due passaggi."
     },
     {
-     "name": "❔ Ho perso il telefono con l'app autenticatore",
+     "name": "<:pl_domanda:1579907941329277030> Ho perso il telefono con l'app autenticatore",
      "value": "Accedi con uno dei **codici di recupero** che hai salvato. Se non li hai, apri un ticket in <#1579494773155430480>."
     },
     {
-     "name": "❔ Penso che qualcuno sia entrato nel mio account",
+     "name": "<:pl_domanda:1579907941329277030> Penso che qualcuno sia entrato nel mio account",
      "value": "Cambia subito la password e usa **Esci da tutte le sessioni** nella dashboard, poi apri un ticket."
     },
     {
-     "name": "❔ Qualcuno mi chiede un codice ricevuto via email",
+     "name": "<:pl_domanda:1579907941329277030> Qualcuno mi chiede un codice ricevuto via email",
      "value": "È una truffa. Nessuno dello staff ti chiederà mai password, codici o link ricevuti."
     },
     {
-     "name": "❔ Il sito mi fa una verifica prima di accedere",
+     "name": "<:pl_domanda:1579907941329277030> Il sito mi fa una verifica prima di accedere",
      "value": "È un controllo automatico contro i bot, senza CAPTCHA. Aspetta qualche secondo e riprova."
     }
    ],
@@ -136,30 +136,30 @@ const WIKI = {
   },
   {
    "color": 1149519,
-   "title": "🔎 4 · Cercare un professionista",
+   "title": "<:pl_cerca:1579907950972240022> 4 · Cercare un professionista",
    "fields": [
     {
-     "name": "❔ Come trovo un professionista?",
+     "name": "<:pl_domanda:1579907941329277030> Come trovo un professionista?",
      "value": "Apri **Cerca** sul sito: filtra per ruolo, tipo di servizio e disponibilità, poi confronta profili, portfolio e recensioni."
     },
     {
-     "name": "❔ Come capisco se è affidabile?",
+     "name": "<:pl_domanda:1579907941329277030> Come capisco se è affidabile?",
      "value": "Guarda recensioni, collaborazioni completate, portfolio e badge. Le esperienze scritte dal professionista sono autodichiarate e non verificate da Pluginista."
     },
     {
-     "name": "❔ Come lo contatto?",
+     "name": "<:pl_domanda:1579907941329277030> Come lo contatto?",
      "value": "Dal suo profilo: usa i contatti pubblici oppure invia una **richiesta di collaborazione** (serve l'email verificata)."
     },
     {
-     "name": "❔ Cosa scrivo nella richiesta?",
+     "name": "<:pl_domanda:1579907941329277030> Cosa scrivo nella richiesta?",
      "value": "Cosa ti serve, versione del server, tempi e budget. Più sei preciso, più è facile ricevere una risposta."
     },
     {
-     "name": "❔ Posso cercare anche qui su Discord?",
+     "name": "<:pl_domanda:1579907941329277030> Posso cercare anche qui su Discord?",
      "value": "Sì: apri un post in <#1579494884862066770> seguendo il modello fissato."
     },
     {
-     "name": "❔ Cosa vuol dire Gratis o A pagamento?",
+     "name": "<:pl_domanda:1579907941329277030> Cosa vuol dire Gratis o A pagamento?",
      "value": "È dichiarato dal professionista. Il compenso lo concordate tra voi."
     }
    ],
@@ -169,38 +169,38 @@ const WIKI = {
   },
   {
    "color": 1149519,
-   "title": "🛠️ 5 · Offrire i tuoi servizi",
+   "title": "<:pl_servizi:1579908203133673534> 5 · Offrire i tuoi servizi",
    "fields": [
     {
-     "name": "❔ Come creo la mia inserzione?",
+     "name": "<:pl_domanda:1579907941329277030> Come creo la mia inserzione?",
      "value": "Dalla dashboard apri **Inserzione**, scegli il ruolo (Pluginner o Developer), descrivi cosa offri e aggiungi tag, portfolio e contatti."
     },
     {
-     "name": "❔ Perché la mia inserzione non è pubblica?",
+     "name": "<:pl_domanda:1579907941329277030> Perché la mia inserzione non è pubblica?",
      "value": "Ogni inserzione viene controllata dallo staff prima di essere pubblicata. Nel frattempo puoi salvarla come bozza."
     },
     {
-     "name": "❔ Quanto ci vuole per l'approvazione?",
+     "name": "<:pl_domanda:1579907941329277030> Quanto ci vuole per l'approvazione?",
      "value": "Dipende da quante inserzioni ci sono in coda. **Nessuno può farti saltare la coda**, nemmeno pagando."
     },
     {
-     "name": "❔ Cosa posso mettere nel portfolio?",
+     "name": "<:pl_domanda:1579907941329277030> Cosa posso mettere nel portfolio?",
      "value": "Solo progetti tuoi o che hai il permesso di mostrare. Mai password, chiavi API o dati dei clienti."
     },
     {
-     "name": "❔ Come gestisco le richieste?",
+     "name": "<:pl_domanda:1579907941329277030> Come gestisco le richieste?",
      "value": "Dalla dashboard le accetti o le rifiuti, e confermi quando il lavoro è completato."
     },
     {
-     "name": "❔ Cos'è il badge Highly Rated?",
+     "name": "<:pl_domanda:1579907941329277030> Cos'è il badge Highly Rated?",
      "value": "Un riconoscimento assegnato solo dagli amministratori. Non si chiede, non si compra e non dà privilegi."
     },
     {
-     "name": "❔ Posso offrire build o grafiche?",
+     "name": "<:pl_domanda:1579907941329277030> Posso offrire build o grafiche?",
      "value": "No: sono accettati solo servizi tecnici."
     },
     {
-     "name": "❔ Posso farmi pubblicità qui?",
+     "name": "<:pl_domanda:1579907941329277030> Posso farmi pubblicità qui?",
      "value": "Sì, ma solo in <#1579494904965632191> con il tag giusto, un post ogni 2 ore."
     }
    ],
@@ -210,30 +210,30 @@ const WIKI = {
   },
   {
    "color": 1149519,
-   "title": "⛏️ 6 · Verifica Minecraft",
+   "title": "<:pl_minecraft:1579908174713069758> 6 · Verifica Minecraft",
    "fields": [
     {
-     "name": "❔ A cosa serve?",
+     "name": "<:pl_domanda:1579907941329277030> A cosa serve?",
      "value": "Collega il tuo account Minecraft Java al profilo: compaiono badge e skin, e gli altri sanno che il nickname è davvero tuo."
     },
     {
-     "name": "❔ È obbligatoria?",
+     "name": "<:pl_domanda:1579907941329277030> È obbligatoria?",
      "value": "No, è facoltativa ed è separata dalla verifica dell'email."
     },
     {
-     "name": "❔ Come si fa?",
+     "name": "<:pl_domanda:1579907941329277030> Come si fa?",
      "value": "1. Crea il codice dalla dashboard (serve l'email verificata).\n2. Entra nel server Minecraft di Pluginista.\n3. In chat scrivi `/verify IL_TUO_CODICE` e torna sul sito."
     },
     {
-     "name": "❔ Funziona con Bedrock?",
+     "name": "<:pl_domanda:1579907941329277030> Funziona con Bedrock?",
      "value": "No: serve un account **Java** ufficiale."
     },
     {
-     "name": "❔ Ho cambiato nickname in gioco",
+     "name": "<:pl_domanda:1579907941329277030> Ho cambiato nickname in gioco",
      "value": "In dashboard, alla riga **Nickname MC**, scegli **Nickname cambiato? Riverificalo qui** e ripeti il comando con un nuovo codice."
     },
     {
-     "name": "❔ Il codice non funziona",
+     "name": "<:pl_domanda:1579907941329277030> Il codice non funziona",
      "value": "Controlla di averlo copiato tutto e che non sia scaduto. Se continua, creane uno nuovo e, se serve, apri un ticket."
     }
    ],
@@ -243,30 +243,30 @@ const WIKI = {
   },
   {
    "color": 1149519,
-   "title": "🤝 7 · Collaborazioni e recensioni",
+   "title": "<:pl_collab:1579908212457734145> 7 · Collaborazioni e recensioni",
    "fields": [
     {
-     "name": "❔ Come funziona una collaborazione?",
+     "name": "<:pl_domanda:1579907941329277030> Come funziona una collaborazione?",
      "value": "Invii una richiesta, il professionista la accetta, vi accordate su tempi, dettagli e compenso. A lavoro finito si segna come completata."
     },
     {
-     "name": "❔ Pluginista ha una chat?",
+     "name": "<:pl_domanda:1579907941329277030> Pluginista ha una chat?",
      "value": "No: per parlare usate i contatti pubblici del profilo. Accettazione e completamento si registrano nella dashboard."
     },
     {
-     "name": "❔ Quando posso lasciare una recensione?",
+     "name": "<:pl_domanda:1579907941329277030> Quando posso lasciare una recensione?",
      "value": "Solo dopo che la collaborazione è stata completata."
     },
     {
-     "name": "❔ Perché la mia recensione non conta ancora?",
+     "name": "<:pl_domanda:1579907941329277030> Perché la mia recensione non conta ancora?",
      "value": "Le nuove recensioni restano per un periodo in maturazione, o in verifica se sembrano sospette. In quel tempo non incidono sulla media."
     },
     {
-     "name": "❔ Posso chiedere o scambiare recensioni?",
+     "name": "<:pl_domanda:1579907941329277030> Posso chiedere o scambiare recensioni?",
      "value": "No: recensioni false, scambi di voti e pressioni sono vietati e vengono rimosse."
     },
     {
-     "name": "❔ Ho ricevuto una recensione ingiusta",
+     "name": "<:pl_domanda:1579907941329277030> Ho ricevuto una recensione ingiusta",
      "value": "Segnalala dal profilo spiegando il motivo: lo staff la esamina."
     }
    ],
@@ -276,34 +276,34 @@ const WIKI = {
   },
   {
    "color": 15026253,
-   "title": "💶 8 · Pagamenti e truffe",
+   "title": "<:pl_pagamenti:1579908097743528008> 8 · Pagamenti e truffe",
    "fields": [
     {
-     "name": "❔ Pluginista gestisce i pagamenti?",
+     "name": "<:pl_domanda:1579907941329277030> Pluginista gestisce i pagamenti?",
      "value": "**No.** Pluginista non gestisce pagamenti né chat e non garantisce consegna o rimborsi. Gli accordi sono tra te e il professionista."
     },
     {
-     "name": "❔ Come pago in sicurezza?",
+     "name": "<:pl_domanda:1579907941329277030> Come pago in sicurezza?",
      "value": "Chiedi lavori precedenti, leggi le recensioni, metti per scritto cosa è incluso e preferisci pagamenti **a tappe**. Pagare in anticipo uno sconosciuto è a tuo rischio."
     },
     {
-     "name": "❔ Sono minorenne",
+     "name": "<:pl_domanda:1579907941329277030> Sono minorenne",
      "value": "Non pagare nessuno senza l'aiuto di un adulto e non dare mai i dati di carte o conti."
     },
     {
-     "name": "❔ Mi hanno offerto di saltare la coda a pagamento",
+     "name": "<:pl_domanda:1579907941329277030> Mi hanno offerto di saltare la coda a pagamento",
      "value": "È una truffa. Lo staff non vende salti di coda, approvazioni o badge."
     },
     {
-     "name": "❔ Qualcuno dello staff mi ha scritto in privato",
+     "name": "<:pl_domanda:1579907941329277030> Qualcuno dello staff mi ha scritto in privato",
      "value": "Lo staff **non scrive mai per primo** in privato. Controlla in <#1579490142220066991> e segnalalo."
     },
     {
-     "name": "❔ Come segnalo una truffa?",
+     "name": "<:pl_domanda:1579907941329277030> Come segnalo una truffa?",
      "value": "Apri un ticket in <#1579494773155430480> oppure usa **Segnala una truffa** nella pagina Canali ufficiali del sito, anche senza account. Aggiungi screenshot, nome utente e dove ti ha contattato."
     },
     {
-     "name": "❔ Quali sono i canali ufficiali?",
+     "name": "<:pl_domanda:1579907941329277030> Quali sono i canali ufficiali?",
      "value": "Il sito **pluginista.it**, questo server Discord e le email **@pluginista.it**. L'elenco completo è nella pagina **Canali ufficiali** del sito."
     }
    ],
@@ -313,30 +313,30 @@ const WIKI = {
   },
   {
    "color": 15779402,
-   "title": "⚖️ 9 · Segnalazioni, sanzioni e ricorsi",
+   "title": "<:pl_sanzioni:1579908241436188884> 9 · Segnalazioni, sanzioni e ricorsi",
    "fields": [
     {
-     "name": "❔ Come segnalo un profilo o un contenuto?",
+     "name": "<:pl_domanda:1579907941329277030> Come segnalo un profilo o un contenuto?",
      "value": "Dalla pagina del profilo usa **Segnala**, scegli il contenuto e spiega il problema in modo preciso."
     },
     {
-     "name": "❔ Cosa succede dopo?",
+     "name": "<:pl_domanda:1579907941329277030> Cosa succede dopo?",
      "value": "Lo staff esamina la segnalazione e può chiedere una modifica, nascondere un contenuto, mettere in pausa un'inserzione o limitare un account."
     },
     {
-     "name": "❔ Che sanzioni esistono?",
+     "name": "<:pl_domanda:1579907941329277030> Che sanzioni esistono?",
      "value": "Avvertimento, sospensione a tempo o ban. Il motivo ti viene sempre comunicato."
     },
     {
-     "name": "❔ Posso contestare una sanzione?",
+     "name": "<:pl_domanda:1579907941329277030> Posso contestare una sanzione?",
      "value": "Sì, con un **ricorso entro 30 giorni** dalla pagina di accesso o dalla dashboard. Lo decide un amministratore diverso da chi ha sanzionato."
     },
     {
-     "name": "❔ Sono stato sanzionato su Discord",
+     "name": "<:pl_domanda:1579907941329277030> Sono stato sanzionato su Discord",
      "value": "Apri un ticket in <#1579494773155430480> spiegando cosa è successo."
     },
     {
-     "name": "❔ Ho trovato un problema di sicurezza nel sito",
+     "name": "<:pl_domanda:1579907941329277030> Ho trovato un problema di sicurezza nel sito",
      "value": "Segui la pagina **Sicurezza** del sito e non inviare dati personali di altri."
     }
    ],
@@ -346,38 +346,38 @@ const WIKI = {
   },
   {
    "color": 5793266,
-   "title": "💬 10 · Il server Discord",
+   "title": "<:pl_discord:1579908281437261885> 10 · Il server Discord",
    "fields": [
     {
-     "name": "❔ Da dove comincio?",
+     "name": "<:pl_domanda:1579907941329277030> Da dove comincio?",
      "value": "Leggi <#1579490142220066989> e le <#1579490423276310690>. Le novità ufficiali sono in <#1579490142220066990>."
     },
     {
-     "name": "❔ Come cerco un professionista qui?",
-     "value": "Apri un post in <#1579494884862066770> seguendo il modello fissato, con il tag **Pluginner** o **Developer**. Quando hai trovato, aggiungi **✅ Trovato**."
+     "name": "<:pl_domanda:1579907941329277030> Come cerco un professionista qui?",
+     "value": "Apri un post in <#1579494884862066770> seguendo il modello fissato, con il tag **Pluginner** o **Developer**. Quando hai trovato, aggiungi **<:pl_ok:1579908116995121224> Trovato**."
     },
     {
-     "name": "❔ Come offro i miei servizi qui?",
+     "name": "<:pl_domanda:1579907941329277030> Come offro i miei servizi qui?",
      "value": "Apri un post in <#1579494904965632191> con il tag **Pluginner** o **Developer**, seguendo il modello fissato."
     },
     {
-     "name": "❔ Perché posso pubblicare un post ogni 2 ore?",
+     "name": "<:pl_domanda:1579907941329277030> Perché posso pubblicare un post ogni 2 ore?",
      "value": "Per evitare spam e dare spazio a tutti."
     },
     {
-     "name": "❔ Dove posso chiacchierare?",
+     "name": "<:pl_domanda:1579907941329277030> Dove posso chiacchierare?",
      "value": "In <#1579490142698209391>."
     },
     {
-     "name": "❔ Perché non posso scrivere in alcuni canali?",
+     "name": "<:pl_domanda:1579907941329277030> Perché non posso scrivere in alcuni canali?",
      "value": "Sono canali informativi: li aggiorna solo lo staff."
     },
     {
-     "name": "❔ Come divento moderatore?",
+     "name": "<:pl_domanda:1579907941329277030> Come divento moderatore?",
      "value": "Lo staff è scelto dagli amministratori. Se cerchiamo moderatori, lo annunciamo in <#1579490142220066990>."
     },
     {
-     "name": "❔ Posso invitare altre persone?",
+     "name": "<:pl_domanda:1579907941329277030> Posso invitare altre persone?",
      "value": "Sì, usa il pulsante **Invita** del server."
     }
    ],
@@ -387,22 +387,22 @@ const WIKI = {
   },
   {
    "color": 1149519,
-   "title": "📮 11 · Contatti e supporto",
+   "title": "<:pl_contatti:1579908291843326134> 11 · Contatti e supporto",
    "fields": [
     {
-     "name": "❔ Non ho trovato la mia risposta",
+     "name": "<:pl_domanda:1579907941329277030> Non ho trovato la mia risposta",
      "value": "Apri un ticket in <#1579494773155430480>: si crea un canale privato che vedete solo tu e lo staff."
     },
     {
-     "name": "❔ Posso scrivere un'email?",
+     "name": "<:pl_domanda:1579907941329277030> Posso scrivere un'email?",
      "value": "Sì: **support@pluginista.it** per il supporto, **privacy@pluginista.it** per i dati personali."
     },
     {
-     "name": "❔ Cosa scrivo nel ticket?",
+     "name": "<:pl_domanda:1579907941329277030> Cosa scrivo nel ticket?",
      "value": "Il problema in un unico messaggio, il tuo nome utente sul sito ed eventuali screenshot. Mai password o codici."
     },
     {
-     "name": "❔ Quanto ci mette lo staff a rispondere?",
+     "name": "<:pl_domanda:1579907941329277030> Quanto ci mette lo staff a rispondere?",
      "value": "Rispondiamo appena possibile. Non aprire più ticket per lo stesso problema."
     }
    ],
@@ -413,53 +413,54 @@ const WIKI = {
  ],
  "chapters": [
   {
-   "emoji": "🧩",
+   "emoji": "<:pluginista:1579907862442942575>",
    "label": "1. Pluginista in breve"
   },
   {
-   "emoji": "👤",
+   "emoji": "<:pl_profilo:1579907960241393804>",
    "label": "2. Account e registrazione"
   },
   {
-   "emoji": "🔐",
+   "emoji": "<:pl_sicurezza:1579908107578900660>",
    "label": "3. Sicurezza dell'account"
   },
   {
-   "emoji": "🔎",
+   "emoji": "<:pl_cerca:1579907950972240022>",
    "label": "4. Cercare un professionista"
   },
   {
-   "emoji": "🛠️",
+   "emoji": "<:pl_servizi:1579908203133673534>",
    "label": "5. Offrire i tuoi servizi"
   },
   {
-   "emoji": "⛏️",
+   "emoji": "<:pl_minecraft:1579908174713069758>",
    "label": "6. Verifica Minecraft"
   },
   {
-   "emoji": "🤝",
+   "emoji": "<:pl_collab:1579908212457734145>",
    "label": "7. Collaborazioni e recensioni"
   },
   {
-   "emoji": "💶",
+   "emoji": "<:pl_pagamenti:1579908097743528008>",
    "label": "8. Pagamenti e truffe"
   },
   {
-   "emoji": "⚖️",
+   "emoji": "<:pl_sanzioni:1579908241436188884>",
    "label": "9. Segnalazioni, sanzioni e ricorsi"
   },
   {
-   "emoji": "💬",
+   "emoji": "<:pl_discord:1579908281437261885>",
    "label": "10. Il server Discord"
   },
   {
-   "emoji": "📮",
+   "emoji": "<:pl_contatti:1579908291843326134>",
    "label": "11. Contatti e supporto"
   }
  ]
 };
 const GUILD = '1579490141641113661';
 const CH = { benvenuto:'1579490142220066989', wiki:'1579494788233691277', ticket:'1579494773155430480', staff:'1579494802402058250', cerco:'1579494884862066770', offro:'1579494904965632191', verifica:'1579490142220066991', regole:'1579490423276310690', annunci:'1579490142220066990' };
+const WIKI_PANEL='1579903898666274827';
 const STAFF_ROLE_NAMES = ['Admin','Moderatori'];
 const IMG = 'https://raw.githubusercontent.com/XxTh3CreepxX/XxTh3CreepxX/2f3bfefb907a79fab9176849c8ef3c1f0ac45035/discord-assets/';
 const ICON = IMG+'icon512.png';
@@ -481,7 +482,8 @@ async function verifySig(req,body,env){
 }
 const reply=(data,ephemeral=true)=>json({type:4,data:ephemeral?{...data,flags:EPH}:data});
 const update=data=>json({type:7,data});
-const linkBtn=(label,url,emoji)=>({type:2,style:5,label,url,...(emoji?{emoji:{name:emoji}}:{})});
+const em=x=>{const m=/^<:(\w+):(\d+)>$/.exec(x);return m?{name:m[1],id:m[2]}:{name:x};};
+const linkBtn=(label,url,emoji)=>({type:2,style:5,label,url,...(emoji?{emoji:em(emoji)}:{})});
 const row=(...c)=>({type:1,components:c});
 const opt=(it,name)=>(it.data.options||[]).find(o=>o.name===name)?.value;
 const cut=(s,n)=>(s=String(s??''),s.length>n?s.slice(0,n-1)+'…':s);
@@ -502,7 +504,7 @@ async function siteJson(env,path,ms=2500){
     return {ok:r.ok,status:r.status,data:await r.json()};}
   catch(e){return {offline:true,error:String(e)}}finally{clearTimeout(t)}
 }
-const offlineEmbed=env=>({author:AUTHOR,color:GOLD,title:'🚧 Il sito non è ancora online',description:`Questa funzione legge i dati in tempo reale da **${site(env).replace('https://','')}**, che non è ancora pubblicato.\nTorna appena lo annunciamo in <#${CH.annunci}>!`,image:{url:IMG+'bot-stato-ko.png'},footer:FOOT('dati in tempo reale')});
+const offlineEmbed=env=>({author:AUTHOR,color:GOLD,title:'<:pl_avviso:1579908136524054648> Il sito non è ancora online',description:`Questa funzione legge i dati in tempo reale da **${site(env).replace('https://','')}**, che non è ancora pubblicato.\nTorna appena lo annunciamo in <#${CH.annunci}>!`,image:{url:IMG+'bot-stato-ko.png'},footer:FOOT('dati in tempo reale')});
 
 // ---------- staff ----------
 let staffCache=null;
@@ -516,8 +518,8 @@ async function staffCard(env,userId,member,user){
   const ids=await staffRoleIds(env);
   const roles=member?.roles||[];const has=ids.filter(r=>roles.includes(r.id));
   const name=member?.nick||user?.global_name||user?.username||'utente';
-  if(has.length) return {embeds:[{author:AUTHOR,color:GREEN,title:'✅ È dello staff ufficiale',description:`<@${userId}> ha il ruolo **${has.map(r=>r.name).join(', ')}** su questo server.\n\nAnche lo staff vero **non ti chiederà mai soldi**, password o codici, e non scrive per primo in privato.`,thumbnail:{url:user?.avatar?`https://cdn.discordapp.com/avatars/${userId}/${user.avatar}.png?size=128`:ICON},image:{url:IMG+'bot-staff-ok.png'},footer:FOOT('verifica staff')}]};
-  return {embeds:[{author:AUTHOR,color:RED,title:'⛔ NON è dello staff',description:`**${cut(clean(name),60)}** (<@${userId}>) **non** ha ruoli dello staff su questo server.\n\nSe dice di essere dello staff di Pluginista, ti chiede soldi o vende "salti di coda", è una truffa: non pagare e segnalalo.`,thumbnail:{url:user?.avatar?`https://cdn.discordapp.com/avatars/${userId}/${user.avatar}.png?size=128`:ICON},image:{url:IMG+'bot-staff-no.png'},footer:FOOT('verifica staff')}],components:[row({type:2,style:4,custom_id:'scam:open',label:'Segnala una truffa',emoji:{name:'🚨'}},linkBtn('Come riconoscere lo staff',`https://discord.com/channels/${GUILD}/${CH.verifica}`,'🛡️'))]};
+  if(has.length) return {embeds:[{author:AUTHOR,color:GREEN,title:'<:pl_ok:1579908116995121224> È dello staff ufficiale',description:`<@${userId}> ha il ruolo **${has.map(r=>r.name).join(', ')}** su questo server.\n\nAnche lo staff vero **non ti chiederà mai soldi**, password o codici, e non scrive per primo in privato.`,thumbnail:{url:user?.avatar?`https://cdn.discordapp.com/avatars/${userId}/${user.avatar}.png?size=128`:ICON},image:{url:IMG+'bot-staff-ok.png'},footer:FOOT('verifica staff')}]};
+  return {embeds:[{author:AUTHOR,color:RED,title:'<:pl_no:1579908126688415965> NON è dello staff',description:`**${cut(clean(name),60)}** (<@${userId}>) **non** ha ruoli dello staff su questo server.\n\nSe dice di essere dello staff di Pluginista, ti chiede soldi o vende "salti di coda", è una truffa: non pagare e segnalalo.`,thumbnail:{url:user?.avatar?`https://cdn.discordapp.com/avatars/${userId}/${user.avatar}.png?size=128`:ICON},image:{url:IMG+'bot-staff-no.png'},footer:FOOT('verifica staff')}],components:[row({type:2,style:4,custom_id:'scam:open',label:'Segnala una truffa',emoji:em('<:pl_truffa:1579907999164534864>')},linkBtn('Come riconoscere lo staff',`https://discord.com/channels/${GUILD}/${CH.verifica}`,'<:pl_staff:1579907978725818541>'))]};
 }
 async function isStaff(env,member){const ids=await staffRoleIds(env);return (member?.roles||[]).some(r=>ids.some(x=>x.id===r));}
 
@@ -529,8 +531,8 @@ function wikiPage(i){
   if(i===0)e.description=e.description.replace(/Premi un pulsante[^\n]*\n[^\n]*\n/,'Usa le frecce o il menu qui sotto per cambiare pagina.\n');
   e.footer=FOOT(`wiki · pagina ${i+1} di ${PAGES.length}`);e.author=AUTHOR;
   return {embeds:[e],components:[
-    row({type:3,custom_id:'wiki:sel',placeholder:'Vai a un capitolo…',options:[{label:'Indice',value:'0',emoji:{name:'📚'},default:i===0},...WIKI.chapters.map((c,k)=>({label:c.label,value:String(k+1),emoji:{name:c.emoji},default:i===k+1}))]}),
-    row({type:2,style:2,custom_id:'wiki:home',emoji:{name:'📚'},label:'Indice',disabled:i===0},{type:2,style:1,custom_id:'wiki:prev:'+(i-1),emoji:{name:'⬅️'},label:'Indietro',disabled:i===0},{type:2,style:1,custom_id:'wiki:next:'+(i+1),emoji:{name:'➡️'},label:'Avanti',disabled:i===PAGES.length-1},linkBtn('Apri un ticket',`https://discord.com/channels/${GUILD}/${CH.ticket}`,'🎫'))]};
+    row({type:3,custom_id:'wiki:sel',placeholder:'Vai a un capitolo…',options:[{label:'Indice',value:'0',emoji:em('<:pl_wiki:1579907931875573831>'),default:i===0},...WIKI.chapters.map((c,k)=>({label:c.label,value:String(k+1),emoji:em(c.emoji),default:i===k+1}))]}),
+    row({type:2,style:2,custom_id:'wiki:home',emoji:em('<:pl_wiki:1579907931875573831>'),label:'Indice',disabled:i===0},{type:2,style:1,custom_id:'wiki:prev:'+(i-1),emoji:em('<:pl_indietro:1579908155973046332>'),label:'Indietro',disabled:i===0},{type:2,style:1,custom_id:'wiki:next:'+(i+1),emoji:em('<:pl_avanti:1579908146611359774>'),label:'Avanti',disabled:i===PAGES.length-1},linkBtn('Apri un ticket',`https://discord.com/channels/${GUILD}/${CH.ticket}`,'<:pl_ticket:1579908008547197068>'))]};
 }
 
 // ---------- ricerca ----------
@@ -545,20 +547,20 @@ async function searchView(env,s){
   if(!r.ok)return {embeds:[{author:AUTHOR,color:RED,title:'Ricerca non disponibile',description:cut(r.data?.error||'Riprova tra poco.',300),footer:FOOT('ricerca')}],components:[]};
   const {items=[],total=0,usingDemoData}=r.data;
   const filt=[s.role!=='Tutti'?roleName(s.role):null,s.service!=='Tutti'?s.service:null,s.av?'solo disponibili':null,s.q?`"${cut(s.q,40)}"`:null].filter(Boolean).join(' · ')||'tutti i professionisti';
-  const head0={author:AUTHOR,color:GREEN,title:`🔎 ${total} risultat${total===1?'o':'i'}`,description:`Filtri: ${filt}${usingDemoData?'\n*Dati dimostrativi: il sito non ha ancora professionisti reali.*':''}`,image:{url:IMG+'bot-cerca.png'}};
-  if(!total)return {embeds:[{...head0,description:head0.description+'\n\nNessun professionista trovato. Prova con meno filtri o apri un post in <#'+CH.cerco+'>.'}],components:[row(linkBtn('Apri la ricerca sul sito',site(env)+'/cerca','🌐'))]};
+  const head0={author:AUTHOR,color:GREEN,title:`<:pl_cerca:1579907950972240022> ${total} risultat${total===1?'o':'i'}`,description:`Filtri: ${filt}${usingDemoData?'\n*Dati dimostrativi: il sito non ha ancora professionisti reali.*':''}`,image:{url:IMG+'bot-cerca.png'}};
+  if(!total)return {embeds:[{...head0,description:head0.description+'\n\nNessun professionista trovato. Prova con meno filtri o apri un post in <#'+CH.cerco+'>.'}],components:[row(linkBtn('Apri la ricerca sul sito',site(env)+'/cerca','<:pl_sito:1579908067582279760>'))]};
   const local=s.i-off;const slice=items.slice(local,local+PER);
   const cards=slice.map(pr=>({color:pr.boosted?GOLD:GREEN,author:{name:`${cut(pr.displayName,40)} · ${roleName(pr.role)}`,icon_url:head(pr),url:site(env)+'/profilo/'+encodeURIComponent(pr.username)},
     description:[stars(pr.rating)+` · ${pr.reviewCount} recension${pr.reviewCount===1?'e':'i'} · ${pr.collaborations} collaborazion${pr.collaborations===1?'e':'i'}`,
-      `${pr.availability==='AVAILABLE'&&!pr.underReview?'🟢 Disponibile':'🔴 Non disponibile'} · ${pr.compensationType==='VOLUNTEER'?'🆓 Gratis':'💶 A pagamento'}${pr.minecraftVerified?' · ⛏️ Minecraft verificato':''}`,
-      (pr.badges||[]).length?'🏅 '+pr.badges.map(b=>b.name).join(', '):null,
+      `${pr.availability==='AVAILABLE'&&!pr.underReview?'<:pl_online:1579908025727193218> Disponibile':'<:pl_offline:1579908047122210988> Non disponibile'} · ${pr.compensationType==='VOLUNTEER'?'<:pl_gratis:1579908301146300528> Gratis':'<:pl_pagamenti:1579908097743528008> A pagamento'}${pr.minecraftVerified?' · <:pl_minecraft:1579908174713069758> Minecraft verificato':''}`,
+      (pr.badges||[]).length?'<:pl_badge:1579908232011587735> '+pr.badges.map(b=>b.name).join(', '):null,
       (pr.tags||[]).length?'`'+pr.tags.slice(0,6).map(t=>cut(t,20)).join('` `')+'`':null].filter(Boolean).join('\n'),
     thumbnail:{url:head(pr)}}));
   cards[cards.length-1].footer=FOOT(`risultati ${s.i+1}-${s.i+slice.length} di ${total} · in tempo reale`);
   const prev={...s,i:Math.max(0,s.i-PER)},next={...s,i:s.i+PER};
   return {embeds:[head0,...cards],components:[
-    row({type:2,style:1,custom_id:encSearch(prev),emoji:{name:'⬅️'},label:'Indietro',disabled:s.i===0},{type:2,style:1,custom_id:encSearch(next),emoji:{name:'➡️'},label:'Avanti',disabled:s.i+PER>=total},linkBtn('Apri sul sito',site(env)+'/cerca?'+new URLSearchParams({q:s.q}),'🌐')),
-    row(...slice.slice(0,4).map(pr=>linkBtn(cut('Profilo di '+pr.displayName,80),site(env)+'/profilo/'+encodeURIComponent(pr.username),'👤')))]};
+    row({type:2,style:1,custom_id:encSearch(prev),emoji:em('<:pl_indietro:1579908155973046332>'),label:'Indietro',disabled:s.i===0},{type:2,style:1,custom_id:encSearch(next),emoji:em('<:pl_avanti:1579908146611359774>'),label:'Avanti',disabled:s.i+PER>=total},linkBtn('Apri sul sito',site(env)+'/cerca?'+new URLSearchParams({q:s.q}),'<:pl_sito:1579908067582279760>')),
+    row(...slice.slice(0,4).map(pr=>linkBtn(cut('Profilo di '+pr.displayName,80),site(env)+'/profilo/'+encodeURIComponent(pr.username),'<:pl_profilo:1579907960241393804>')))]};
 }
 async function profileView(env,name){
   const r=await siteJson(env,'/api/directory?'+new URLSearchParams({q:name,role:'Tutti',service:'Tutti',excludeUnavailable:'false',offset:'0'}));
@@ -566,15 +568,15 @@ async function profileView(env,name){
   if(!r.ok)return {embeds:[{author:AUTHOR,color:RED,title:'Profilo non disponibile',description:'Riprova tra poco.'}]};
   const items=r.data.items||[];const n=name.trim().toLowerCase();
   const pr=items.find(x=>x.usernameNormalized===n||x.username.toLowerCase()===n||x.displayName.toLowerCase()===n);
-  if(!pr)return {embeds:[{author:AUTHOR,color:GOLD,title:'🔍 Profilo non trovato',description:`Nessun professionista pubblicato con il nome **${cut(clean(name),40)}**.`+(items.length?'\nForse cercavi: '+items.slice(0,5).map(x=>`**${cut(x.displayName,30)}**`).join(', '):''),footer:FOOT('profili')}]};
+  if(!pr)return {embeds:[{author:AUTHOR,color:GOLD,title:'<:pl_cerca:1579907950972240022> Profilo non trovato',description:`Nessun professionista pubblicato con il nome **${cut(clean(name),40)}**.`+(items.length?'\nForse cercavi: '+items.slice(0,5).map(x=>`**${cut(x.displayName,30)}**`).join(', '):''),footer:FOOT('profili')}]};
   const url=site(env)+'/profilo/'+encodeURIComponent(pr.username);
-  return {embeds:[{author:AUTHOR,color:pr.boosted?GOLD:GREEN,title:`${cut(pr.displayName,60)}`,url,description:`**${roleName(pr.role)}**${pr.isAdmin?' · 🛡️ Staff Pluginista':''}${pr.minecraftVerified?' · ⛏️ Minecraft verificato':''}`,
+  return {embeds:[{author:AUTHOR,color:pr.boosted?GOLD:GREEN,title:`${cut(pr.displayName,60)}`,url,description:`**${roleName(pr.role)}**${pr.isAdmin?' · <:pl_staff:1579907978725818541> Staff Pluginista':''}${pr.minecraftVerified?' · <:pl_minecraft:1579908174713069758> Minecraft verificato':''}`,
     thumbnail:{url:head(pr)},
-    fields:[{name:'⭐ Valutazione',value:stars(pr.rating)+`\n${pr.reviewCount} recension${pr.reviewCount===1?'e':'i'}`,inline:true},{name:'🤝 Collaborazioni',value:`**${pr.collaborations}** completate`,inline:true},{name:'📅 Disponibilità',value:pr.availability==='AVAILABLE'&&!pr.underReview?'🟢 Disponibile':'🔴 Non disponibile',inline:true},
-      {name:'💶 Compenso',value:pr.compensationType==='VOLUNTEER'?'Gratis':'A pagamento',inline:true},{name:'🏅 Badge',value:(pr.badges||[]).length?pr.badges.map(b=>b.name).join('\n'):'Nessuno',inline:true},
-      {name:'🏷️ Competenze',value:(pr.tags||[]).length?'`'+pr.tags.slice(0,12).map(t=>cut(t,24)).join('` `')+'`':'Non indicate',inline:false}],
+    fields:[{name:'<:pl_stella:1579908222846767254> Valutazione',value:stars(pr.rating)+`\n${pr.reviewCount} recension${pr.reviewCount===1?'e':'i'}`,inline:true},{name:'<:pl_collab:1579908212457734145> Collaborazioni',value:`**${pr.collaborations}** completate`,inline:true},{name:'<:pl_calendario:1579908320049766461> Disponibilità',value:pr.availability==='AVAILABLE'&&!pr.underReview?'<:pl_online:1579908025727193218> Disponibile':'<:pl_offline:1579908047122210988> Non disponibile',inline:true},
+      {name:'<:pl_pagamenti:1579908097743528008> Compenso',value:pr.compensationType==='VOLUNTEER'?'Gratis':'A pagamento',inline:true},{name:'<:pl_badge:1579908232011587735> Badge',value:(pr.badges||[]).length?pr.badges.map(b=>b.name).join('\n'):'Nessuno',inline:true},
+      {name:'<:pl_tag:1579908329139081298> Competenze',value:(pr.tags||[]).length?'`'+pr.tags.slice(0,12).map(t=>cut(t,24)).join('` `')+'`':'Non indicate',inline:false}],
     footer:FOOT('dati in tempo reale dal sito')}],
-    components:[row(linkBtn('Apri il profilo e invia una richiesta',url,'🌐'),linkBtn('Pagare in sicurezza',site(env)+'/canali-ufficiali','🛡️'))]};
+    components:[row(linkBtn('Apri il profilo e invia una richiesta',url,'<:pl_sito:1579908067582279760>'),linkBtn('Pagare in sicurezza',site(env)+'/canali-ufficiali','<:pl_staff:1579907978725818541>'))]};
 }
 
 // ---------- contenuti statici ----------
@@ -583,29 +585,29 @@ const TEMPLATES={
  offro:'Servizio offerto: \nTipo: plugin / sviluppo / configurazione server / network\nCompetenze e tecnologie: es. Java, Paper, Velocity, MySQL\nEsperienza: \nPortfolio: link GitHub o esempi di lavori\nPrezzi indicativi: \nTempi medi: \nProfilo Pluginista: link (se ce l\'hai)\nCome contattarmi: risposte nel post / messaggio privato'};
 function templateView(kind){
   const c=kind==='offro';
-  return {embeds:[{author:AUTHOR,color:GREEN,title:c?'🛠️ Modello per offrire servizi':'🔎 Modello per cercare un professionista',description:`Copia il testo qui sotto, compilalo e incollalo in un nuovo post di <#${c?CH.offro:CH.cerco}>. Scegli il tag **Pluginner** o **Developer**.\n\`\`\`\n${TEMPLATES[c?'offro':'cerco']}\n\`\`\``+(c?'':'\nQuando hai trovato chi cercavi, aggiungi il tag **✅ Trovato**.'),image:{url:IMG+(c?'offro.png':'cerco.png')},footer:FOOT('solo lavori tecnici: niente build né grafiche')}],
-   components:[row(linkBtn(c?'Vai a offro-servizi':'Vai a cerco-professionista',`https://discord.com/channels/${GUILD}/${c?CH.offro:CH.cerco}`,c?'🛠️':'🔎'),{type:2,style:2,custom_id:'tpl:'+(c?'cerco':'offro'),label:c?'Modello per cercare':'Modello per offrire',emoji:{name:'🔁'}})]};
+  return {embeds:[{author:AUTHOR,color:GREEN,title:c?'<:pl_servizi:1579908203133673534> Modello per offrire servizi':'<:pl_cerca:1579907950972240022> Modello per cercare un professionista',description:`Copia il testo qui sotto, compilalo e incollalo in un nuovo post di <#${c?CH.offro:CH.cerco}>. Scegli il tag **Pluginner** o **Developer**.\n\`\`\`\n${TEMPLATES[c?'offro':'cerco']}\n\`\`\``+(c?'':'\nQuando hai trovato chi cercavi, aggiungi il tag **<:pl_ok:1579908116995121224> Trovato**.'),image:{url:IMG+(c?'offro.png':'cerco.png')},footer:FOOT('solo lavori tecnici: niente build né grafiche')}],
+   components:[row(linkBtn(c?'Vai a offro-servizi':'Vai a cerco-professionista',`https://discord.com/channels/${GUILD}/${c?CH.offro:CH.cerco}`,c?'<:pl_servizi:1579908203133673534>':'<:pl_cerca:1579907950972240022>'),{type:2,style:2,custom_id:'tpl:'+(c?'cerco':'offro'),label:c?'Modello per cercare':'Modello per offrire',emoji:em('<:pl_modello:1579908088180248607>')})]};
 }
-const safetyView=env=>({embeds:[{author:AUTHOR,color:GOLD,title:'🛡️ Pagare in sicurezza',description:'Pluginista **non gestisce pagamenti né chat**: gli accordi sono tra te e il professionista. Segui questi consigli:',fields:[
+const safetyView=env=>({embeds:[{author:AUTHOR,color:GOLD,title:'<:pl_staff:1579907978725818541> Pagare in sicurezza',description:'Pluginista **non gestisce pagamenti né chat**: gli accordi sono tra te e il professionista. Segui questi consigli:',fields:[
   {name:'1️⃣ Controlla chi hai davanti',value:'Guarda recensioni, collaborazioni completate, portfolio e badge sul profilo del sito.'},
   {name:'2️⃣ Metti tutto per scritto',value:'Cosa è incluso, tempi, prezzo, revisioni e cosa succede se il lavoro non va bene.'},
   {name:'3️⃣ Paga a tappe',value:'Mai tutto in anticipo a uno sconosciuto. Meglio un acconto e il resto a consegna.'},
   {name:'4️⃣ Non dare accessi inutili',value:'Niente password del tuo account, codici o accesso completo al server se non serve.'},
   {name:'5️⃣ Sei minorenne?',value:'Non pagare nessuno senza l\'aiuto di un adulto.'},
-  {name:'🚩 Campanelli d\'allarme',value:'Fretta, prezzi troppo bassi, richieste di pagare con gift card o crypto, "staff" che vende salti di coda o badge.'}],
-  image:{url:IMG+'verifica-staff.png'},footer:FOOT('lo staff non chiede mai soldi')}],components:[row({type:2,style:4,custom_id:'scam:open',label:'Segnala una truffa',emoji:{name:'🚨'}},linkBtn('Canali ufficiali',site(env)+'/canali-ufficiali','🔗'))]});
-const officialView=env=>({embeds:[{author:AUTHOR,color:GREEN,title:'🔗 Canali ufficiali di Pluginista',description:'Solo questi sono nostri. Tutto il resto, anche se usa il nome o il logo Pluginista, **non è ufficiale**.',fields:[
-  {name:'🌐 Sito',value:site(env).replace('https://','')},{name:'💬 Discord',value:'Questo server (invito: discord.gg/63azd8FHTb)'},{name:'📧 Email',value:'support@pluginista.it · privacy@pluginista.it\nSolo dal dominio @pluginista.it, mai da Gmail o altri.'},
-  {name:'🛡️ Ricorda',value:'Lo staff non chiede mai soldi, non vende salti di coda o badge e non scrive per primo in privato.'}],image:{url:IMG+'verifica-staff.png'},footer:FOOT('canali ufficiali')}],components:[row(linkBtn('Pagina Canali ufficiali',site(env)+'/canali-ufficiali','🌐'),{type:2,style:2,custom_id:'staff:how',label:'Verifica uno staff',emoji:{name:'🛡️'}})]});
-const linksView=env=>({embeds:[{author:AUTHOR,color:GREEN,title:'🌐 Collegamenti rapidi',description:'Le pagine più utili del sito Pluginista.',image:{url:IMG+'benvenuto.png'},footer:FOOT('collegamenti')}],components:[
-  row(linkBtn('Cerca professionisti',site(env)+'/cerca','🔎'),linkBtn('Come funziona',site(env)+'/come-funziona','❔'),linkBtn('Registrati',site(env)+'/registrazione','👤')),
-  row(linkBtn('Regole',site(env)+'/regole','📜'),linkBtn('Canali ufficiali',site(env)+'/canali-ufficiali','🛡️'),linkBtn('Privacy',site(env)+'/privacy','🔒'),linkBtn('Termini',site(env)+'/termini','📄'))]});
+  {name:'<:pl_segnala:1579908252014219344> Campanelli d\'allarme',value:'Fretta, prezzi troppo bassi, richieste di pagare con gift card o crypto, "staff" che vende salti di coda o badge.'}],
+  image:{url:IMG+'verifica-staff.png'},footer:FOOT('lo staff non chiede mai soldi')}],components:[row({type:2,style:4,custom_id:'scam:open',label:'Segnala una truffa',emoji:em('<:pl_truffa:1579907999164534864>')},linkBtn('Canali ufficiali',site(env)+'/canali-ufficiali','<:pl_link:1579908057637326969>'))]});
+const officialView=env=>({embeds:[{author:AUTHOR,color:GREEN,title:'<:pl_link:1579908057637326969> Canali ufficiali di Pluginista',description:'Solo questi sono nostri. Tutto il resto, anche se usa il nome o il logo Pluginista, **non è ufficiale**.',fields:[
+  {name:'<:pl_sito:1579908067582279760> Sito',value:site(env).replace('https://','')},{name:'<:pl_discord:1579908281437261885> Discord',value:'Questo server (invito: discord.gg/63azd8FHTb)'},{name:'<:pl_contatti:1579908291843326134> Email',value:'support@pluginista.it · privacy@pluginista.it\nSolo dal dominio @pluginista.it, mai da Gmail o altri.'},
+  {name:'<:pl_staff:1579907978725818541> Ricorda',value:'Lo staff non chiede mai soldi, non vende salti di coda o badge e non scrive per primo in privato.'}],image:{url:IMG+'verifica-staff.png'},footer:FOOT('canali ufficiali')}],components:[row(linkBtn('Pagina Canali ufficiali',site(env)+'/canali-ufficiali','<:pl_sito:1579908067582279760>'),{type:2,style:2,custom_id:'staff:how',label:'Verifica uno staff',emoji:em('<:pl_staff:1579907978725818541>')})]});
+const linksView=env=>({embeds:[{author:AUTHOR,color:GREEN,title:'<:pl_sito:1579908067582279760> Collegamenti rapidi',description:'Le pagine più utili del sito Pluginista.',image:{url:IMG+'benvenuto.png'},footer:FOOT('collegamenti')}],components:[
+  row(linkBtn('Cerca professionisti',site(env)+'/cerca','<:pl_cerca:1579907950972240022>'),linkBtn('Come funziona',site(env)+'/come-funziona','<:pl_domanda:1579907941329277030>'),linkBtn('Registrati',site(env)+'/registrazione','<:pl_profilo:1579907960241393804>')),
+  row(linkBtn('Regole',site(env)+'/regole','<:pl_regole:1579908348713640056>'),linkBtn('Canali ufficiali',site(env)+'/canali-ufficiali','<:pl_staff:1579907978725818541>'),linkBtn('Privacy',site(env)+'/privacy','<:pl_lucchetto:1579908369865637970>'),linkBtn('Termini',site(env)+'/termini','📄'))]});
 const COMMANDS=[
- ['cerca','🔎','Cerca pluginner e developer sul sito, in tempo reale'],['profilo','👤','Mostra la scheda di un professionista del sito'],
- ['verifica-staff','🛡️','Controlla se una persona è davvero dello staff'],['segnala-truffa','🚨','Segnala una truffa o un finto staff'],
- ['stato','📶','Controlla se il sito è online'],['wiki','📚','Sfoglia le domande frequenti'],['modello','📝','Il modello per i post di cerco e offro'],
- ['sicurezza','💶','Consigli per pagare in sicurezza'],['canali-ufficiali','🔗','I soli canali ufficiali di Pluginista'],['link','🌐','Collegamenti rapidi al sito'],['comandi','🤖','Questo elenco']];
-const helpView=()=>({embeds:[{author:AUTHOR,color:GREEN,title:'🤖 Comandi del bot Pluginista',description:COMMANDS.map(([n,e,d])=>`${e} **/${n}** · ${d}`).join('\n')+'\n\n**Tasto destro** su un utente → *App → Verifica staff*\n**Tasto destro** su un messaggio → *App → Segnala allo staff*',image:{url:IMG+'bot-comandi.png'},footer:FOOT('bot ufficiale')}]});
+ ['cerca','<:pl_cerca:1579907950972240022>','Cerca pluginner e developer sul sito, in tempo reale'],['profilo','<:pl_profilo:1579907960241393804>','Mostra la scheda di un professionista del sito'],
+ ['verifica-staff','<:pl_staff:1579907978725818541>','Controlla se una persona è davvero dello staff'],['segnala-truffa','<:pl_truffa:1579907999164534864>','Segnala una truffa o un finto staff'],
+ ['stato','<:pl_stato:1579908338353832097>','Controlla se il sito è online'],['wiki','<:pl_wiki:1579907931875573831>','Sfoglia le domande frequenti'],['modello','<:pl_modello:1579908088180248607>','Il modello per i post di cerco e offro'],
+ ['sicurezza','<:pl_pagamenti:1579908097743528008>','Consigli per pagare in sicurezza'],['canali-ufficiali','<:pl_link:1579908057637326969>','I soli canali ufficiali di Pluginista'],['link','<:pl_sito:1579908067582279760>','Collegamenti rapidi al sito'],['comandi','<:pl_bot:1579908077552017408>','Questo elenco']];
+const helpView=()=>({embeds:[{author:AUTHOR,color:GREEN,title:'<:pl_bot:1579908077552017408> Comandi del bot Pluginista',description:COMMANDS.map(([n,e,d])=>`${e} **/${n}** · ${d}`).join('\n')+'\n\n**Tasto destro** su un utente → *App → Verifica staff*\n**Tasto destro** su un messaggio → *App → Segnala allo staff*',image:{url:IMG+'bot-comandi.png'},footer:FOOT('bot ufficiale')}]});
 
 // ---------- segnalazioni ----------
 const scamModal=()=>({type:9,data:{custom_id:'scam:submit',title:'Segnala una truffa',components:[
@@ -617,7 +619,7 @@ const val=(it,id)=>{for(const r of it.data.components||[])for(const c of r.compo
 async function postStaff(env,embed,components){
   const r=await bot(env,`/channels/${CH.staff}/messages`,'POST',{embeds:[embed],components,allowed_mentions:{parse:[]}});return r.ok;
 }
-const staffButtons=()=>[row({type:2,style:1,custom_id:'rep:take',label:'Presa in carico',emoji:{name:'🙋'}},{type:2,style:3,custom_id:'rep:done',label:'Risolta',emoji:{name:'✅'}})];
+const staffButtons=()=>[row({type:2,style:1,custom_id:'rep:take',label:'Presa in carico',emoji:em('<:pl_presa:1579908261287829596>')},{type:2,style:3,custom_id:'rep:done',label:'Risolta',emoji:em('<:pl_ok:1579908116995121224>')})];
 
 // ---------- comandi ----------
 async function onCommand(it,env,ctx){
@@ -641,10 +643,10 @@ async function onCommand(it,env,ctx){
     case 'stato': {
       ctx.waitUntil((async()=>{const t0=Date.now();const r=await siteJson(env,'/api/health',4000);const ms=Date.now()-t0;
         const ok=r.ok&&r.data?.status==='ok';
-        const e=r.offline?offlineEmbed(env):{author:AUTHOR,color:ok?GREEN:RED,title:ok?'🟢 Sito online':'🔴 Sito con problemi',description:ok?'Il sito e il database rispondono correttamente.':'Il sito risponde ma qualcosa non va. Lo staff è già al lavoro: riprova tra qualche minuto.',
+        const e=r.offline?offlineEmbed(env):{author:AUTHOR,color:ok?GREEN:RED,title:ok?'<:pl_online:1579908025727193218> Sito online':'<:pl_offline:1579908047122210988> Sito con problemi',description:ok?'Il sito e il database rispondono correttamente.':'Il sito risponde ma qualcosa non va. Lo staff è già al lavoro: riprova tra qualche minuto.',
           fields:[{name:'⏱️ Tempo di risposta',value:`${ms} ms`,inline:true},{name:'🗄️ Database',value:r.data?.checks?.database==='ok'?'OK':'Non disponibile',inline:true},{name:'🕒 Controllato',value:`<t:${Math.floor(Date.now()/1000)}:R>`,inline:true}],
           image:{url:IMG+(ok?'bot-stato-ok.png':'bot-stato-ko.png')},footer:FOOT('stato in tempo reale')};
-        await editOriginal(env,it.token,{embeds:[e],components:[row(linkBtn('Apri il sito',site(env),'🌐'))]});})());
+        await editOriginal(env,it.token,{embeds:[e],components:[row(linkBtn('Apri il sito',site(env),'<:pl_sito:1579908067582279760>'))]});})());
       return json({type:5,data:{flags:EPH}});
     }
     case 'cerca': {
@@ -675,7 +677,7 @@ async function onComponent(it,env,ctx){
   if(/^wiki:(prev|next):\d+$/.test(id))return update(wikiPage(parseInt(id.split(':')[2],10)));
   if(id.startsWith('tpl:'))return update(templateView(id.slice(4)));
   if(id==='scam:open')return json(scamModal());
-  if(id==='staff:how')return reply({embeds:[{author:AUTHOR,color:GREEN,title:'🛡️ Come verificare uno staff',description:'Scrivi **/verifica-staff** e scegli la persona, oppure fai **tasto destro** sul suo nome → *App* → *Verifica staff*.',footer:FOOT('verifica staff')}]});
+  if(id==='staff:how')return reply({embeds:[{author:AUTHOR,color:GREEN,title:'<:pl_staff:1579907978725818541> Come verificare uno staff',description:'Scrivi **/verifica-staff** e scegli la persona, oppure fai **tasto destro** sul suo nome → *App* → *Verifica staff*.',footer:FOOT('verifica staff')}]});
   if(id.startsWith('s|')){
     const s=decSearch(id);
     ctx.waitUntil((async()=>{await editOriginal(env,it.token,await searchView(env,s));})());
@@ -684,8 +686,8 @@ async function onComponent(it,env,ctx){
   if(id==='rep:take'||id==='rep:done'){
     if(!(await isStaff(env,it.member)))return reply({content:'Solo lo staff può gestire le segnalazioni.'});
     const e={...it.message.embeds[0]};const done=id==='rep:done';
-    e.color=done?GREEN:GOLD;e.fields=[...(e.fields||[]).filter(f=>f.name!=='📌 Stato'),{name:'📌 Stato',value:done?`✅ Risolta da <@${user.id}> <t:${Math.floor(Date.now()/1000)}:R>`:`🙋 Presa in carico da <@${user.id}> <t:${Math.floor(Date.now()/1000)}:R>`}];
-    return update({embeds:[e],components:done?[]:[row({type:2,style:3,custom_id:'rep:done',label:'Risolta',emoji:{name:'✅'}})],allowed_mentions:{parse:[]}});
+    e.color=done?GREEN:GOLD;e.fields=[...(e.fields||[]).filter(f=>f.name!=='<:pl_tag:1579908329139081298> Stato'),{name:'<:pl_tag:1579908329139081298> Stato',value:done?`<:pl_ok:1579908116995121224> Risolta da <@${user.id}> <t:${Math.floor(Date.now()/1000)}:R>`:`<:pl_presa:1579908261287829596> Presa in carico da <@${user.id}> <t:${Math.floor(Date.now()/1000)}:R>`}];
+    return update({embeds:[e],components:done?[]:[row({type:2,style:3,custom_id:'rep:done',label:'Risolta',emoji:em('<:pl_ok:1579908116995121224>')})],allowed_mentions:{parse:[]}});
   }
   return reply({content:'Questo pulsante non è più attivo.'});
 }
@@ -693,15 +695,15 @@ async function onModal(it,env){
   const user=it.member?.user||it.user;const id=it.data.custom_id;
   if(id==='scam:submit'){
     const ok=await postStaff(env,{author:{name:'Nuova segnalazione di truffa',icon_url:ICON},color:RED,
-      fields:[{name:'👤 Segnalato',value:cut(clean(val(it,'who')),1000)||'-'},{name:'📍 Dove',value:cut(clean(val(it,'where')),1000)||'-'},{name:'📝 Cosa è successo',value:cut(clean(val(it,'what')),1000)||'-'},{name:'💶 Ha pagato',value:cut(clean(val(it,'paid')),200)||'Non indicato'},{name:'🙋 Da',value:`<@${user.id}> (${cut(user.username,40)})`}],
+      fields:[{name:'<:pl_profilo:1579907960241393804> Segnalato',value:cut(clean(val(it,'who')),1000)||'-'},{name:'📍 Dove',value:cut(clean(val(it,'where')),1000)||'-'},{name:'<:pl_modello:1579908088180248607> Cosa è successo',value:cut(clean(val(it,'what')),1000)||'-'},{name:'<:pl_pagamenti:1579908097743528008> Ha pagato',value:cut(clean(val(it,'paid')),200)||'Non indicato'},{name:'<:pl_presa:1579908261287829596> Da',value:`<@${user.id}> (${cut(user.username,40)})`}],
       timestamp:new Date().toISOString(),footer:FOOT('segnalazione dal bot')},staffButtons());
-    return reply({embeds:[{author:AUTHOR,color:ok?GREEN:RED,title:ok?'✅ Segnalazione inviata allo staff':'⚠️ Segnalazione non inviata',description:ok?'Grazie! Lo staff la controlla il prima possibile.\n\n**Non rispondere** a chi ti ha chiesto soldi e non pagare nulla. Se hai già pagato, conserva gli screenshot e parlane con un adulto se sei minorenne.':'Qualcosa è andato storto. Apri un ticket in <#'+CH.ticket+'> o scrivi a support@pluginista.it.',image:{url:IMG+'segnala-truffe.png'},footer:FOOT('lo staff non chiede mai soldi')}],components:[row(linkBtn('Segnala anche sul sito',site(env)+'/canali-ufficiali','🌐'))]});
+    return reply({embeds:[{author:AUTHOR,color:ok?GREEN:RED,title:ok?'<:pl_ok:1579908116995121224> Segnalazione inviata allo staff':'<:pl_avviso:1579908136524054648> Segnalazione non inviata',description:ok?'Grazie! Lo staff la controlla il prima possibile.\n\n**Non rispondere** a chi ti ha chiesto soldi e non pagare nulla. Se hai già pagato, conserva gli screenshot e parlane con un adulto se sei minorenne.':'Qualcosa è andato storto. Apri un ticket in <#'+CH.ticket+'> o scrivi a support@pluginista.it.',image:{url:IMG+'segnala-truffe.png'},footer:FOOT('lo staff non chiede mai soldi')}],components:[row(linkBtn('Segnala anche sul sito',site(env)+'/canali-ufficiali','<:pl_sito:1579908067582279760>'))]});
   }
   if(id.startsWith('msgrep:')){
     const [,ch,msg,author]=id.split(':');
     const ok=await postStaff(env,{author:{name:'Messaggio segnalato',icon_url:ICON},color:GOLD,description:`[Vai al messaggio](https://discord.com/channels/${GUILD}/${ch}/${msg}) in <#${ch}>`,
-      fields:[{name:'✍️ Autore',value:author!=='0'?`<@${author}>`:'Sconosciuto',inline:true},{name:'🙋 Segnalato da',value:`<@${user.id}>`,inline:true},{name:'❓ Motivo',value:cut(clean(val(it,'why')),1000)||'-'}],timestamp:new Date().toISOString(),footer:FOOT('segnalazione dal bot')},staffButtons());
-    return reply({content:ok?'✅ Grazie, lo staff è stato avvisato.':'⚠️ Non sono riuscito ad avvisare lo staff. Apri un ticket in <#'+CH.ticket+'>.'});
+      fields:[{name:'✍️ Autore',value:author!=='0'?`<@${author}>`:'Sconosciuto',inline:true},{name:'<:pl_presa:1579908261287829596> Segnalato da',value:`<@${user.id}>`,inline:true},{name:'<:pl_domanda:1579907941329277030> Motivo',value:cut(clean(val(it,'why')),1000)||'-'}],timestamp:new Date().toISOString(),footer:FOOT('segnalazione dal bot')},staffButtons());
+    return reply({content:ok?'<:pl_ok:1579908116995121224> Grazie, lo staff è stato avvisato.':'<:pl_avviso:1579908136524054648> Non sono riuscito ad avvisare lo staff. Apri un ticket in <#'+CH.ticket+'>.'});
   }
   return reply({content:'Modulo non riconosciuto.'});
 }
@@ -728,8 +730,11 @@ const SLASH=[
 async function setup(env){
   const out=[];
   let r=await bot(env,`/applications/${env.APPLICATION_ID}/guilds/${GUILD}/commands`,'PUT',SLASH);out.push('Comandi: '+r.status+(r.ok?' OK':' '+(await r.text()).slice(0,300)));
-  r=await bot(env,`/channels/${CH.wiki}/messages`,'POST',{embeds:[{...WIKI.index,author:AUTHOR,description:'Tutte le risposte su sito, account, sicurezza, pagamenti e server, in **'+WIKI.chapters.length+' capitoli**.\n\nPremi **📖 Sfoglia la wiki**: si apre una copia solo per te, con le frecce e il menu dei capitoli.\n\n'+WIKI.chapters.map(c=>`${c.emoji} ${c.label}`).join('\n')+'\n\nNon trovi la tua risposta? Apri un ticket in <#'+CH.ticket+'>.',image:{url:IMG+'faq.png'},footer:FOOT('wiki')}],
-    components:[row({type:2,style:3,custom_id:'wiki:open',emoji:{name:'📖'},label:'Sfoglia la wiki'},{type:2,style:2,custom_id:'scam:open',emoji:{name:'🚨'},label:'Segnala una truffa'},linkBtn('Apri un ticket',`https://discord.com/channels/${GUILD}/${CH.ticket}`,'🎫'))]});
+  const panel={embeds:[{...WIKI.index,author:AUTHOR,description:'Tutte le risposte su sito, account, sicurezza, pagamenti e server, in **'+WIKI.chapters.length+' capitoli**.\n\nPremi **<:pl_wiki:1579907931875573831> Sfoglia la wiki**: si apre una copia solo per te, con le frecce e il menu dei capitoli.\n\n'+WIKI.chapters.map(c=>`${c.emoji} ${c.label}`).join('\n')+'\n\nNon trovi la tua risposta? Apri un ticket in <#'+CH.ticket+'>.',image:{url:IMG+'faq.png'},footer:FOOT('wiki')}],
+    components:[row({type:2,style:3,custom_id:'wiki:open',emoji:em('<:pl_wiki:1579907931875573831>'),label:'Sfoglia la wiki'},{type:2,style:2,custom_id:'scam:open',emoji:em('<:pl_truffa:1579907999164534864>'),label:'Segnala una truffa'},linkBtn('Apri un ticket',`https://discord.com/channels/${GUILD}/${CH.ticket}`,'<:pl_ticket:1579908008547197068>'))]};
+  // Il pannello fissato esiste già: lo aggiorno. Se è stato cancellato ne pubblico uno nuovo.
+  r=await bot(env,`/channels/${CH.wiki}/messages/${WIKI_PANEL}`,'PATCH',panel);
+  if(r.status===404)r=await bot(env,`/channels/${CH.wiki}/messages`,'POST',panel);
   const j=await r.json().catch(()=>({}));out.push('Pannello wiki: '+r.status+(r.ok?' OK id '+j.id:' '+JSON.stringify(j).slice(0,300)));
   return out.join('\n');
 }
@@ -742,7 +747,7 @@ function welcomeMessage(m){
   const u=m.user;
   const avatar=u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id)>>22n)%6n)}.png`;
   return {content:`<@${u.id}>`,allowed_mentions:{users:[u.id]},embeds:[{color:GREEN,author:AUTHOR,
-    title:`👋 Benvenuto su Pluginista, ${cut(clean(u.global_name||u.username),60)}!`,
+    title:`<:pl_benvenuto:1579908270712291328> Benvenuto su Pluginista, ${cut(clean(u.global_name||u.username),60)}!`,
     description:`Leggi le <#${CH.regole}>, trova risposte in <#${CH.wiki}> e per aiuto apri un ticket in <#${CH.ticket}>.`,
     thumbnail:{url:avatar},footer:FOOT('benvenuto')}]};
 }
