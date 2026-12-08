@@ -77,10 +77,12 @@ async function isStaff(env,member){const ids=await staffRoleIds(env);return (mem
 
 // ---------- wiki ----------
 const PAGES=[WIKI.index,...WIKI.embeds];
+// Capitoli a colonne (campi affiancati) invece di un elenco fitto: più spazio tra le emoji.
+const chapterFields=()=>WIKI.chapters.map((c,k)=>({name:`${c.emoji} ${c.label.replace(/^\d+\.\s*/,'')}`,value:`Capitolo ${k+1} · ${WIKI.embeds[k].fields.length} domande`,inline:true}));
+const wikiIndex=()=>({...WIKI.index,description:'Tutte le risposte su sito, account, sicurezza, pagamenti e server, divise in **'+WIKI.chapters.length+' capitoli**.\nUsa le frecce o il menu qui sotto per cambiare pagina.',fields:chapterFields()});
 function wikiPage(i){
   i=Math.max(0,Math.min(PAGES.length-1,i));
-  const e=JSON.parse(JSON.stringify(PAGES[i]));
-  if(i===0)e.description=e.description.replace(/Premi un pulsante[^\n]*\n[^\n]*\n/,'Usa le frecce o il menu qui sotto per cambiare pagina.\n');
+  const e=i===0?wikiIndex():JSON.parse(JSON.stringify(PAGES[i]));
   e.footer=FOOT(`wiki · pagina ${i+1} di ${PAGES.length}`);e.author=AUTHOR;
   return {embeds:[e],components:[
     row({type:3,custom_id:'wiki:sel',placeholder:'Vai a un capitolo…',options:[{label:'Indice',value:'0',emoji:em('📚'),default:i===0},...WIKI.chapters.map((c,k)=>({label:c.label,value:String(k+1),emoji:em(c.emoji),default:i===k+1}))]}),
@@ -159,7 +161,7 @@ const COMMANDS=[
  ['verifica-staff','🛡️','Controlla se una persona è davvero dello staff'],['segnala-truffa','🚨','Segnala una truffa o un finto staff'],
  ['stato','📶','Controlla se il sito è online'],['wiki','📚','Sfoglia le domande frequenti'],['modello','📝','Il modello per i post di cerco e offro'],
  ['sicurezza','💶','Consigli per pagare in sicurezza'],['canali-ufficiali','🔗','I soli canali ufficiali di Pluginista'],['link','🌐','Collegamenti rapidi al sito'],['comandi','🤖','Questo elenco']];
-const helpView=()=>({embeds:[{author:AUTHOR,color:GREEN,title:'🤖 Comandi del bot Pluginista',description:COMMANDS.map(([n,e,d])=>`${e} **/${n}** · ${d}`).join('\n')+'\n\n**Tasto destro** su un utente → *App → Verifica staff*\n**Tasto destro** su un messaggio → *App → Segnala allo staff*',image:{url:IMG+'bot-comandi.png'},footer:FOOT('bot ufficiale')}]});
+const helpView=()=>({embeds:[{author:AUTHOR,color:GREEN,title:'🤖 Comandi del bot Pluginista',description:'Scrivi **/** nella chat e scegli un comando. Le risposte le vedi solo tu.',fields:[...COMMANDS.map(([n,e,d])=>({name:`${e} /${n}`,value:d,inline:true})),{name:'🛡️ Verifica staff',value:'Tasto destro su un utente → *App*',inline:true},{name:'🚩 Segnala allo staff',value:'Tasto destro su un messaggio → *App*',inline:true}],image:{url:IMG+'bot-comandi.png'},footer:FOOT('bot ufficiale')}]});
 
 // ---------- segnalazioni ----------
 const scamModal=()=>({type:9,data:{custom_id:'scam:submit',title:'Segnala una truffa',components:[
@@ -282,7 +284,7 @@ const SLASH=[
 async function setup(env){
   const out=[];
   let r=await bot(env,`/applications/${env.APPLICATION_ID}/guilds/${GUILD}/commands`,'PUT',SLASH);out.push('Comandi: '+r.status+(r.ok?' OK':' '+(await r.text()).slice(0,300)));
-  const panel={embeds:[{...WIKI.index,author:AUTHOR,description:'Tutte le risposte su sito, account, sicurezza, pagamenti e server, in **'+WIKI.chapters.length+' capitoli**.\n\nPremi **📖 Sfoglia la wiki**: si apre una copia solo per te, con le frecce e il menu dei capitoli.\n\n'+WIKI.chapters.map(c=>`${c.emoji} ${c.label}`).join('\n')+'\n\nNon trovi la tua risposta? Apri un ticket in <#'+CH.ticket+'>.',image:{url:IMG+'faq.png'},footer:FOOT('wiki')}],
+  const panel={embeds:[{...WIKI.index,author:AUTHOR,description:'Tutte le risposte su sito, account, sicurezza, pagamenti e server, in **'+WIKI.chapters.length+' capitoli**.\n\nPremi **📖 Sfoglia la wiki**: si apre una copia solo per te, con le frecce e il menu dei capitoli.\nNon trovi la tua risposta? Apri un ticket in <#'+CH.ticket+'>.',fields:chapterFields(),image:{url:IMG+'faq.png'},footer:FOOT('wiki')}],
     components:[row({type:2,style:3,custom_id:'wiki:open',emoji:em('📖'),label:'Sfoglia la wiki'},{type:2,style:2,custom_id:'scam:open',emoji:em('🚨'),label:'Segnala una truffa'},linkBtn('Apri un ticket',`https://discord.com/channels/${GUILD}/${CH.ticket}`,'🎫'))]};
   // Il pannello fissato esiste già: lo aggiorno. Se è stato cancellato ne pubblico uno nuovo.
   r=await bot(env,`/channels/${CH.wiki}/messages/${WIKI_PANEL}`,'PATCH',panel);
