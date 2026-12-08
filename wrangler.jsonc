@@ -3,7 +3,7 @@
 // restano nel pannello di Cloudflare: keep_vars evita che il deploy li cancelli.
 {
   "name": "orange-thunder-89d1",
-  "main": "worker.js",
+  "main": "discord-bot/worker.js",
   "compatibility_date": "2026-12-01",
   "keep_vars": true,
   "durable_objects": {
