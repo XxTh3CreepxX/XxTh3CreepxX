@@ -1,14 +1,465 @@
+import { DurableObject } from 'cloudflare:workers';
 // Pluginista · bot ufficiale (Cloudflare Worker).
-// Nessun server sempre acceso: Discord chiama questo URL a ogni comando o clic.
+// Comandi e pulsanti: Discord chiama questo URL a ogni comando o clic.
+// Stato online, attività "Sta guardando Pluginista" e messaggi di benvenuto: un Durable Object
+// (classe Gateway, binding GATEWAY) tiene aperta la connessione al Gateway di Discord.
 // Variabili in Cloudflare (Settings > Variables and Secrets):
 //   DISCORD_PUBLIC_KEY  testo   chiave pubblica dell'app (Developer Portal > General Information)
 //   APPLICATION_ID      testo   Application ID dell'app
 //   BOT_TOKEN           segreto token del bot (Developer Portal > Bot > Reset Token)
 //   SETUP_KEY           segreto una parola a caso, serve solo per /setup
 //   SITE_URL            testo   facoltativo, default https://pluginista.it
-const WIKI = {"index":{"color":1149519,"title":"📚 Wiki di Pluginista","description":"Tutte le risposte su sito, account, sicurezza, pagamenti e server, divise in **11 capitoli**.\nPremi un pulsante qui sotto per saltare al capitolo. In fondo a ogni capitolo trovi i pulsanti per tornare qui o andare avanti.\n\n🧩 **1.** Pluginista in breve · 7 domande\n👤 **2.** Account e registrazione · 8 domande\n🔐 **3.** Sicurezza dell'account · 7 domande\n🔎 **4.** Cercare un professionista · 6 domande\n🛠️ **5.** Offrire i tuoi servizi · 8 domande\n⛏️ **6.** Verifica Minecraft · 6 domande\n🤝 **7.** Collaborazioni e recensioni · 6 domande\n💶 **8.** Pagamenti e truffe · 7 domande\n⚖️ **9.** Segnalazioni, sanzioni e ricorsi · 6 domande\n💬 **10.** Il server Discord · 8 domande\n📮 **11.** Contatti e supporto · 4 domande\n\nNon trovi la tua risposta? Apri un ticket in <#1579494773155430480>.","footer":{"text":"Pluginista · Lo staff non chiede mai soldi"}},"embeds":[{"color":1149519,"title":"🧩 1 · Pluginista in breve","fields":[{"name":"❔ Che cos'è Pluginista?","value":"Un sito italiano che mette in contatto chi ha un server Minecraft con professionisti tecnici: **Pluginner** e **Developer**."},{"name":"❔ Di quali lavori si occupa?","value":"Solo lavori tecnici: plugin, sviluppo, configurazione di server e network. **Build e grafiche non sono trattate**, né sul sito né qui."},{"name":"❔ Chi sono i Pluginner?","value":"Chi installa, configura e combina plugin esistenti per far funzionare un server."},{"name":"❔ Chi sono i Developer?","value":"Chi scrive codice su misura: plugin nuovi, modifiche, integrazioni e sistemi personalizzati."},{"name":"❔ Il sito è gratuito?","value":"Sì. Cercare, pubblicare un'inserzione e inviare richieste non costa nulla. Nessuno può farti pagare per essere approvato prima o per avere un badge."},{"name":"❔ Pluginista è un sito ufficiale di Minecraft?","value":"No. Pluginista non è affiliato a Mojang o Microsoft. Minecraft e i suoi marchi appartengono ai rispettivi titolari."},{"name":"❔ Quando apre il sito?","value":"Le registrazioni apriranno con il lancio ufficiale. Data e novità arrivano solo in <#1579490142220066990>."}],"footer":{"text":"Wiki Pluginista · capitolo 1 di 11"}},{"color":1149519,"title":"👤 2 · Account e registrazione","fields":[{"name":"❔ Come mi registro?","value":"Dalla pagina **Registrazione** del sito, quando saranno aperte. Ti servono un'email valida e una password sicura."},{"name":"❔ C'è un'età minima?","value":"Sì: servono almeno **14 anni**, sia sul sito sia su questo server."},{"name":"❔ Non mi arriva l'email di conferma","value":"Controlla spam e promozioni e aspetta qualche minuto. Dalla dashboard puoi chiederne una nuova. Le email ufficiali arrivano solo da indirizzi **@pluginista.it**."},{"name":"❔ Ho dimenticato la password","value":"Usa **Recupera password** nella pagina di accesso: ricevi un link per sceglierne una nuova."},{"name":"❔ Posso cambiare email o password?","value":"Sì, dalla sezione **Sicurezza** della dashboard. Per confermare ti viene chiesta la password attuale."},{"name":"❔ Posso cambiare nickname?","value":"Sì, dalla dashboard. Se hai verificato Minecraft e cambi nome nel gioco, puoi riverificarlo (vedi il capitolo Verifica Minecraft)."},{"name":"❔ Posso avere più account?","value":"No: un account a persona. Gli account multipli usati per recensioni o per aggirare un ban vengono controllati e possono essere bloccati."},{"name":"❔ Voglio cancellare il mio account o i miei dati","value":"Scrivi a **privacy@pluginista.it** dall'email del tuo account."}],"footer":{"text":"Wiki Pluginista · capitolo 2 di 11"}},{"color":15779402,"title":"🔐 3 · Sicurezza dell'account","fields":[{"name":"❔ Come proteggo il mio account?","value":"Usa una password lunga e solo tua, attiva la **verifica in due passaggi** e non condividere mai codici."},{"name":"❔ Cos'è la verifica in due passaggi?","value":"Oltre alla password ti chiede un codice da un'app autenticatore. La attivi da **Dashboard → Sicurezza**, insieme ai codici di recupero."},{"name":"❔ Cosa sono le passkey?","value":"Un modo più comodo per accedere con impronta, volto o PIN del dispositivo. Si aggiungono dopo aver attivato la verifica in due passaggi."},{"name":"❔ Ho perso il telefono con l'app autenticatore","value":"Accedi con uno dei **codici di recupero** che hai salvato. Se non li hai, apri un ticket in <#1579494773155430480>."},{"name":"❔ Penso che qualcuno sia entrato nel mio account","value":"Cambia subito la password e usa **Esci da tutte le sessioni** nella dashboard, poi apri un ticket."},{"name":"❔ Qualcuno mi chiede un codice ricevuto via email","value":"È una truffa. Nessuno dello staff ti chiederà mai password, codici o link ricevuti."},{"name":"❔ Il sito mi fa una verifica prima di accedere","value":"È un controllo automatico contro i bot, senza CAPTCHA. Aspetta qualche secondo e riprova."}],"footer":{"text":"Wiki Pluginista · capitolo 3 di 11"}},{"color":1149519,"title":"🔎 4 · Cercare un professionista","fields":[{"name":"❔ Come trovo un professionista?","value":"Apri **Cerca** sul sito: filtra per ruolo, tipo di servizio e disponibilità, poi confronta profili, portfolio e recensioni."},{"name":"❔ Come capisco se è affidabile?","value":"Guarda recensioni, collaborazioni completate, portfolio e badge. Le esperienze scritte dal professionista sono autodichiarate e non verificate da Pluginista."},{"name":"❔ Come lo contatto?","value":"Dal suo profilo: usa i contatti pubblici oppure invia una **richiesta di collaborazione** (serve l'email verificata)."},{"name":"❔ Cosa scrivo nella richiesta?","value":"Cosa ti serve, versione del server, tempi e budget. Più sei preciso, più è facile ricevere una risposta."},{"name":"❔ Posso cercare anche qui su Discord?","value":"Sì: apri un post in <#1579494884862066770> seguendo il modello fissato."},{"name":"❔ Cosa vuol dire Gratis o A pagamento?","value":"È dichiarato dal professionista. Il compenso lo concordate tra voi."}],"footer":{"text":"Wiki Pluginista · capitolo 4 di 11"}},{"color":1149519,"title":"🛠️ 5 · Offrire i tuoi servizi","fields":[{"name":"❔ Come creo la mia inserzione?","value":"Dalla dashboard apri **Inserzione**, scegli il ruolo (Pluginner o Developer), descrivi cosa offri e aggiungi tag, portfolio e contatti."},{"name":"❔ Perché la mia inserzione non è pubblica?","value":"Ogni inserzione viene controllata dallo staff prima di essere pubblicata. Nel frattempo puoi salvarla come bozza."},{"name":"❔ Quanto ci vuole per l'approvazione?","value":"Dipende da quante inserzioni ci sono in coda. **Nessuno può farti saltare la coda**, nemmeno pagando."},{"name":"❔ Cosa posso mettere nel portfolio?","value":"Solo progetti tuoi o che hai il permesso di mostrare. Mai password, chiavi API o dati dei clienti."},{"name":"❔ Come gestisco le richieste?","value":"Dalla dashboard le accetti o le rifiuti, e confermi quando il lavoro è completato."},{"name":"❔ Cos'è il badge Highly Rated?","value":"Un riconoscimento assegnato solo dagli amministratori. Non si chiede, non si compra e non dà privilegi."},{"name":"❔ Posso offrire build o grafiche?","value":"No: sono accettati solo servizi tecnici."},{"name":"❔ Posso farmi pubblicità qui?","value":"Sì, ma solo in <#1579494904965632191> con il tag giusto, un post ogni 2 ore."}],"footer":{"text":"Wiki Pluginista · capitolo 5 di 11"}},{"color":1149519,"title":"⛏️ 6 · Verifica Minecraft","fields":[{"name":"❔ A cosa serve?","value":"Collega il tuo account Minecraft Java al profilo: compaiono badge e skin, e gli altri sanno che il nickname è davvero tuo."},{"name":"❔ È obbligatoria?","value":"No, è facoltativa ed è separata dalla verifica dell'email."},{"name":"❔ Come si fa?","value":"1. Crea il codice dalla dashboard (serve l'email verificata).\n2. Entra nel server Minecraft di Pluginista.\n3. In chat scrivi `/verify IL_TUO_CODICE` e torna sul sito."},{"name":"❔ Funziona con Bedrock?","value":"No: serve un account **Java** ufficiale."},{"name":"❔ Ho cambiato nickname in gioco","value":"In dashboard, alla riga **Nickname MC**, scegli **Nickname cambiato? Riverificalo qui** e ripeti il comando con un nuovo codice."},{"name":"❔ Il codice non funziona","value":"Controlla di averlo copiato tutto e che non sia scaduto. Se continua, creane uno nuovo e, se serve, apri un ticket."}],"footer":{"text":"Wiki Pluginista · capitolo 6 di 11"}},{"color":1149519,"title":"🤝 7 · Collaborazioni e recensioni","fields":[{"name":"❔ Come funziona una collaborazione?","value":"Invii una richiesta, il professionista la accetta, vi accordate su tempi, dettagli e compenso. A lavoro finito si segna come completata."},{"name":"❔ Pluginista ha una chat?","value":"No: per parlare usate i contatti pubblici del profilo. Accettazione e completamento si registrano nella dashboard."},{"name":"❔ Quando posso lasciare una recensione?","value":"Solo dopo che la collaborazione è stata completata."},{"name":"❔ Perché la mia recensione non conta ancora?","value":"Le nuove recensioni restano per un periodo in maturazione, o in verifica se sembrano sospette. In quel tempo non incidono sulla media."},{"name":"❔ Posso chiedere o scambiare recensioni?","value":"No: recensioni false, scambi di voti e pressioni sono vietati e vengono rimosse."},{"name":"❔ Ho ricevuto una recensione ingiusta","value":"Segnalala dal profilo spiegando il motivo: lo staff la esamina."}],"footer":{"text":"Wiki Pluginista · capitolo 7 di 11"}},{"color":15026253,"title":"💶 8 · Pagamenti e truffe","fields":[{"name":"❔ Pluginista gestisce i pagamenti?","value":"**No.** Pluginista non gestisce pagamenti né chat e non garantisce consegna o rimborsi. Gli accordi sono tra te e il professionista."},{"name":"❔ Come pago in sicurezza?","value":"Chiedi lavori precedenti, leggi le recensioni, metti per scritto cosa è incluso e preferisci pagamenti **a tappe**. Pagare in anticipo uno sconosciuto è a tuo rischio."},{"name":"❔ Sono minorenne","value":"Non pagare nessuno senza l'aiuto di un adulto e non dare mai i dati di carte o conti."},{"name":"❔ Mi hanno offerto di saltare la coda a pagamento","value":"È una truffa. Lo staff non vende salti di coda, approvazioni o badge."},{"name":"❔ Qualcuno dello staff mi ha scritto in privato","value":"Lo staff **non scrive mai per primo** in privato. Controlla in <#1579490142220066991> e segnalalo."},{"name":"❔ Come segnalo una truffa?","value":"Apri un ticket in <#1579494773155430480> oppure usa **Segnala una truffa** nella pagina Canali ufficiali del sito, anche senza account. Aggiungi screenshot, nome utente e dove ti ha contattato."},{"name":"❔ Quali sono i canali ufficiali?","value":"Il sito **pluginista.it**, questo server Discord e le email **@pluginista.it**. L'elenco completo è nella pagina **Canali ufficiali** del sito."}],"footer":{"text":"Wiki Pluginista · capitolo 8 di 11"}},{"color":15779402,"title":"⚖️ 9 · Segnalazioni, sanzioni e ricorsi","fields":[{"name":"❔ Come segnalo un profilo o un contenuto?","value":"Dalla pagina del profilo usa **Segnala**, scegli il contenuto e spiega il problema in modo preciso."},{"name":"❔ Cosa succede dopo?","value":"Lo staff esamina la segnalazione e può chiedere una modifica, nascondere un contenuto, mettere in pausa un'inserzione o limitare un account."},{"name":"❔ Che sanzioni esistono?","value":"Avvertimento, sospensione a tempo o ban. Il motivo ti viene sempre comunicato."},{"name":"❔ Posso contestare una sanzione?","value":"Sì, con un **ricorso entro 30 giorni** dalla pagina di accesso o dalla dashboard. Lo decide un amministratore diverso da chi ha sanzionato."},{"name":"❔ Sono stato sanzionato su Discord","value":"Apri un ticket in <#1579494773155430480> spiegando cosa è successo."},{"name":"❔ Ho trovato un problema di sicurezza nel sito","value":"Segui la pagina **Sicurezza** del sito e non inviare dati personali di altri."}],"footer":{"text":"Wiki Pluginista · capitolo 9 di 11"}},{"color":5793266,"title":"💬 10 · Il server Discord","fields":[{"name":"❔ Da dove comincio?","value":"Leggi <#1579490142220066989> e le <#1579490423276310690>. Le novità ufficiali sono in <#1579490142220066990>."},{"name":"❔ Come cerco un professionista qui?","value":"Apri un post in <#1579494884862066770> seguendo il modello fissato, con il tag **Pluginner** o **Developer**. Quando hai trovato, aggiungi **✅ Trovato**."},{"name":"❔ Come offro i miei servizi qui?","value":"Apri un post in <#1579494904965632191> con il tag **Pluginner** o **Developer**, seguendo il modello fissato."},{"name":"❔ Perché posso pubblicare un post ogni 2 ore?","value":"Per evitare spam e dare spazio a tutti."},{"name":"❔ Dove posso chiacchierare?","value":"In <#1579490142698209391>."},{"name":"❔ Perché non posso scrivere in alcuni canali?","value":"Sono canali informativi: li aggiorna solo lo staff."},{"name":"❔ Come divento moderatore?","value":"Lo staff è scelto dagli amministratori. Se cerchiamo moderatori, lo annunciamo in <#1579490142220066990>."},{"name":"❔ Posso invitare altre persone?","value":"Sì, usa il pulsante **Invita** del server."}],"footer":{"text":"Wiki Pluginista · capitolo 10 di 11"}},{"color":1149519,"title":"📮 11 · Contatti e supporto","fields":[{"name":"❔ Non ho trovato la mia risposta","value":"Apri un ticket in <#1579494773155430480>: si crea un canale privato che vedete solo tu e lo staff."},{"name":"❔ Posso scrivere un'email?","value":"Sì: **support@pluginista.it** per il supporto, **privacy@pluginista.it** per i dati personali."},{"name":"❔ Cosa scrivo nel ticket?","value":"Il problema in un unico messaggio, il tuo nome utente sul sito ed eventuali screenshot. Mai password o codici."},{"name":"❔ Quanto ci mette lo staff a rispondere?","value":"Rispondiamo appena possibile. Non aprire più ticket per lo stesso problema."}],"footer":{"text":"Wiki Pluginista · capitolo 11 di 11"}}],"chapters":[{"emoji":"🧩","label":"1. Pluginista in breve"},{"emoji":"👤","label":"2. Account e registrazione"},{"emoji":"🔐","label":"3. Sicurezza dell'account"},{"emoji":"🔎","label":"4. Cercare un professionista"},{"emoji":"🛠️","label":"5. Offrire i tuoi servizi"},{"emoji":"⛏️","label":"6. Verifica Minecraft"},{"emoji":"🤝","label":"7. Collaborazioni e recensioni"},{"emoji":"💶","label":"8. Pagamenti e truffe"},{"emoji":"⚖️","label":"9. Segnalazioni, sanzioni e ricorsi"},{"emoji":"💬","label":"10. Il server Discord"},{"emoji":"📮","label":"11. Contatti e supporto"}]};
+const WIKI = {
+ "index": {
+  "color": 1149519,
+  "title": "📚 Wiki di Pluginista",
+  "description": "Tutte le risposte su sito, account, sicurezza, pagamenti e server, divise in **11 capitoli**.\nPremi un pulsante qui sotto per saltare al capitolo. In fondo a ogni capitolo trovi i pulsanti per tornare qui o andare avanti.\n\n🧩 **1.** Pluginista in breve · 7 domande\n👤 **2.** Account e registrazione · 8 domande\n🔐 **3.** Sicurezza dell'account · 7 domande\n🔎 **4.** Cercare un professionista · 6 domande\n🛠️ **5.** Offrire i tuoi servizi · 8 domande\n⛏️ **6.** Verifica Minecraft · 6 domande\n🤝 **7.** Collaborazioni e recensioni · 6 domande\n💶 **8.** Pagamenti e truffe · 7 domande\n⚖️ **9.** Segnalazioni, sanzioni e ricorsi · 6 domande\n💬 **10.** Il server Discord · 8 domande\n📮 **11.** Contatti e supporto · 4 domande\n\nNon trovi la tua risposta? Apri un ticket in <#1579494773155430480>.",
+  "footer": {
+   "text": "Pluginista · Lo staff non chiede mai soldi"
+  }
+ },
+ "embeds": [
+  {
+   "color": 1149519,
+   "title": "🧩 1 · Pluginista in breve",
+   "fields": [
+    {
+     "name": "❔ Che cos'è Pluginista?",
+     "value": "Un sito italiano che mette in contatto chi ha un server Minecraft con professionisti tecnici: **Pluginner** e **Developer**."
+    },
+    {
+     "name": "❔ Di quali lavori si occupa?",
+     "value": "Solo lavori tecnici: plugin, sviluppo, configurazione di server e network. **Build e grafiche non sono trattate**, né sul sito né qui."
+    },
+    {
+     "name": "❔ Chi sono i Pluginner?",
+     "value": "Chi installa, configura e combina plugin esistenti per far funzionare un server."
+    },
+    {
+     "name": "❔ Chi sono i Developer?",
+     "value": "Chi scrive codice su misura: plugin nuovi, modifiche, integrazioni e sistemi personalizzati."
+    },
+    {
+     "name": "❔ Il sito è gratuito?",
+     "value": "Sì. Cercare, pubblicare un'inserzione e inviare richieste non costa nulla. Nessuno può farti pagare per essere approvato prima o per avere un badge."
+    },
+    {
+     "name": "❔ Pluginista è un sito ufficiale di Minecraft?",
+     "value": "No. Pluginista non è affiliato a Mojang o Microsoft. Minecraft e i suoi marchi appartengono ai rispettivi titolari."
+    },
+    {
+     "name": "❔ Quando apre il sito?",
+     "value": "Le registrazioni apriranno con il lancio ufficiale. Data e novità arrivano solo in <#1579490142220066990>."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 1 di 11"
+   }
+  },
+  {
+   "color": 1149519,
+   "title": "👤 2 · Account e registrazione",
+   "fields": [
+    {
+     "name": "❔ Come mi registro?",
+     "value": "Dalla pagina **Registrazione** del sito, quando saranno aperte. Ti servono un'email valida e una password sicura."
+    },
+    {
+     "name": "❔ C'è un'età minima?",
+     "value": "Sì: servono almeno **14 anni**, sia sul sito sia su questo server."
+    },
+    {
+     "name": "❔ Non mi arriva l'email di conferma",
+     "value": "Controlla spam e promozioni e aspetta qualche minuto. Dalla dashboard puoi chiederne una nuova. Le email ufficiali arrivano solo da indirizzi **@pluginista.it**."
+    },
+    {
+     "name": "❔ Ho dimenticato la password",
+     "value": "Usa **Recupera password** nella pagina di accesso: ricevi un link per sceglierne una nuova."
+    },
+    {
+     "name": "❔ Posso cambiare email o password?",
+     "value": "Sì, dalla sezione **Sicurezza** della dashboard. Per confermare ti viene chiesta la password attuale."
+    },
+    {
+     "name": "❔ Posso cambiare nickname?",
+     "value": "Sì, dalla dashboard. Se hai verificato Minecraft e cambi nome nel gioco, puoi riverificarlo (vedi il capitolo Verifica Minecraft)."
+    },
+    {
+     "name": "❔ Posso avere più account?",
+     "value": "No: un account a persona. Gli account multipli usati per recensioni o per aggirare un ban vengono controllati e possono essere bloccati."
+    },
+    {
+     "name": "❔ Voglio cancellare il mio account o i miei dati",
+     "value": "Scrivi a **privacy@pluginista.it** dall'email del tuo account."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 2 di 11"
+   }
+  },
+  {
+   "color": 15779402,
+   "title": "🔐 3 · Sicurezza dell'account",
+   "fields": [
+    {
+     "name": "❔ Come proteggo il mio account?",
+     "value": "Usa una password lunga e solo tua, attiva la **verifica in due passaggi** e non condividere mai codici."
+    },
+    {
+     "name": "❔ Cos'è la verifica in due passaggi?",
+     "value": "Oltre alla password ti chiede un codice da un'app autenticatore. La attivi da **Dashboard → Sicurezza**, insieme ai codici di recupero."
+    },
+    {
+     "name": "❔ Cosa sono le passkey?",
+     "value": "Un modo più comodo per accedere con impronta, volto o PIN del dispositivo. Si aggiungono dopo aver attivato la verifica in due passaggi."
+    },
+    {
+     "name": "❔ Ho perso il telefono con l'app autenticatore",
+     "value": "Accedi con uno dei **codici di recupero** che hai salvato. Se non li hai, apri un ticket in <#1579494773155430480>."
+    },
+    {
+     "name": "❔ Penso che qualcuno sia entrato nel mio account",
+     "value": "Cambia subito la password e usa **Esci da tutte le sessioni** nella dashboard, poi apri un ticket."
+    },
+    {
+     "name": "❔ Qualcuno mi chiede un codice ricevuto via email",
+     "value": "È una truffa. Nessuno dello staff ti chiederà mai password, codici o link ricevuti."
+    },
+    {
+     "name": "❔ Il sito mi fa una verifica prima di accedere",
+     "value": "È un controllo automatico contro i bot, senza CAPTCHA. Aspetta qualche secondo e riprova."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 3 di 11"
+   }
+  },
+  {
+   "color": 1149519,
+   "title": "🔎 4 · Cercare un professionista",
+   "fields": [
+    {
+     "name": "❔ Come trovo un professionista?",
+     "value": "Apri **Cerca** sul sito: filtra per ruolo, tipo di servizio e disponibilità, poi confronta profili, portfolio e recensioni."
+    },
+    {
+     "name": "❔ Come capisco se è affidabile?",
+     "value": "Guarda recensioni, collaborazioni completate, portfolio e badge. Le esperienze scritte dal professionista sono autodichiarate e non verificate da Pluginista."
+    },
+    {
+     "name": "❔ Come lo contatto?",
+     "value": "Dal suo profilo: usa i contatti pubblici oppure invia una **richiesta di collaborazione** (serve l'email verificata)."
+    },
+    {
+     "name": "❔ Cosa scrivo nella richiesta?",
+     "value": "Cosa ti serve, versione del server, tempi e budget. Più sei preciso, più è facile ricevere una risposta."
+    },
+    {
+     "name": "❔ Posso cercare anche qui su Discord?",
+     "value": "Sì: apri un post in <#1579494884862066770> seguendo il modello fissato."
+    },
+    {
+     "name": "❔ Cosa vuol dire Gratis o A pagamento?",
+     "value": "È dichiarato dal professionista. Il compenso lo concordate tra voi."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 4 di 11"
+   }
+  },
+  {
+   "color": 1149519,
+   "title": "🛠️ 5 · Offrire i tuoi servizi",
+   "fields": [
+    {
+     "name": "❔ Come creo la mia inserzione?",
+     "value": "Dalla dashboard apri **Inserzione**, scegli il ruolo (Pluginner o Developer), descrivi cosa offri e aggiungi tag, portfolio e contatti."
+    },
+    {
+     "name": "❔ Perché la mia inserzione non è pubblica?",
+     "value": "Ogni inserzione viene controllata dallo staff prima di essere pubblicata. Nel frattempo puoi salvarla come bozza."
+    },
+    {
+     "name": "❔ Quanto ci vuole per l'approvazione?",
+     "value": "Dipende da quante inserzioni ci sono in coda. **Nessuno può farti saltare la coda**, nemmeno pagando."
+    },
+    {
+     "name": "❔ Cosa posso mettere nel portfolio?",
+     "value": "Solo progetti tuoi o che hai il permesso di mostrare. Mai password, chiavi API o dati dei clienti."
+    },
+    {
+     "name": "❔ Come gestisco le richieste?",
+     "value": "Dalla dashboard le accetti o le rifiuti, e confermi quando il lavoro è completato."
+    },
+    {
+     "name": "❔ Cos'è il badge Highly Rated?",
+     "value": "Un riconoscimento assegnato solo dagli amministratori. Non si chiede, non si compra e non dà privilegi."
+    },
+    {
+     "name": "❔ Posso offrire build o grafiche?",
+     "value": "No: sono accettati solo servizi tecnici."
+    },
+    {
+     "name": "❔ Posso farmi pubblicità qui?",
+     "value": "Sì, ma solo in <#1579494904965632191> con il tag giusto, un post ogni 2 ore."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 5 di 11"
+   }
+  },
+  {
+   "color": 1149519,
+   "title": "⛏️ 6 · Verifica Minecraft",
+   "fields": [
+    {
+     "name": "❔ A cosa serve?",
+     "value": "Collega il tuo account Minecraft Java al profilo: compaiono badge e skin, e gli altri sanno che il nickname è davvero tuo."
+    },
+    {
+     "name": "❔ È obbligatoria?",
+     "value": "No, è facoltativa ed è separata dalla verifica dell'email."
+    },
+    {
+     "name": "❔ Come si fa?",
+     "value": "1. Crea il codice dalla dashboard (serve l'email verificata).\n2. Entra nel server Minecraft di Pluginista.\n3. In chat scrivi `/verify IL_TUO_CODICE` e torna sul sito."
+    },
+    {
+     "name": "❔ Funziona con Bedrock?",
+     "value": "No: serve un account **Java** ufficiale."
+    },
+    {
+     "name": "❔ Ho cambiato nickname in gioco",
+     "value": "In dashboard, alla riga **Nickname MC**, scegli **Nickname cambiato? Riverificalo qui** e ripeti il comando con un nuovo codice."
+    },
+    {
+     "name": "❔ Il codice non funziona",
+     "value": "Controlla di averlo copiato tutto e che non sia scaduto. Se continua, creane uno nuovo e, se serve, apri un ticket."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 6 di 11"
+   }
+  },
+  {
+   "color": 1149519,
+   "title": "🤝 7 · Collaborazioni e recensioni",
+   "fields": [
+    {
+     "name": "❔ Come funziona una collaborazione?",
+     "value": "Invii una richiesta, il professionista la accetta, vi accordate su tempi, dettagli e compenso. A lavoro finito si segna come completata."
+    },
+    {
+     "name": "❔ Pluginista ha una chat?",
+     "value": "No: per parlare usate i contatti pubblici del profilo. Accettazione e completamento si registrano nella dashboard."
+    },
+    {
+     "name": "❔ Quando posso lasciare una recensione?",
+     "value": "Solo dopo che la collaborazione è stata completata."
+    },
+    {
+     "name": "❔ Perché la mia recensione non conta ancora?",
+     "value": "Le nuove recensioni restano per un periodo in maturazione, o in verifica se sembrano sospette. In quel tempo non incidono sulla media."
+    },
+    {
+     "name": "❔ Posso chiedere o scambiare recensioni?",
+     "value": "No: recensioni false, scambi di voti e pressioni sono vietati e vengono rimosse."
+    },
+    {
+     "name": "❔ Ho ricevuto una recensione ingiusta",
+     "value": "Segnalala dal profilo spiegando il motivo: lo staff la esamina."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 7 di 11"
+   }
+  },
+  {
+   "color": 15026253,
+   "title": "💶 8 · Pagamenti e truffe",
+   "fields": [
+    {
+     "name": "❔ Pluginista gestisce i pagamenti?",
+     "value": "**No.** Pluginista non gestisce pagamenti né chat e non garantisce consegna o rimborsi. Gli accordi sono tra te e il professionista."
+    },
+    {
+     "name": "❔ Come pago in sicurezza?",
+     "value": "Chiedi lavori precedenti, leggi le recensioni, metti per scritto cosa è incluso e preferisci pagamenti **a tappe**. Pagare in anticipo uno sconosciuto è a tuo rischio."
+    },
+    {
+     "name": "❔ Sono minorenne",
+     "value": "Non pagare nessuno senza l'aiuto di un adulto e non dare mai i dati di carte o conti."
+    },
+    {
+     "name": "❔ Mi hanno offerto di saltare la coda a pagamento",
+     "value": "È una truffa. Lo staff non vende salti di coda, approvazioni o badge."
+    },
+    {
+     "name": "❔ Qualcuno dello staff mi ha scritto in privato",
+     "value": "Lo staff **non scrive mai per primo** in privato. Controlla in <#1579490142220066991> e segnalalo."
+    },
+    {
+     "name": "❔ Come segnalo una truffa?",
+     "value": "Apri un ticket in <#1579494773155430480> oppure usa **Segnala una truffa** nella pagina Canali ufficiali del sito, anche senza account. Aggiungi screenshot, nome utente e dove ti ha contattato."
+    },
+    {
+     "name": "❔ Quali sono i canali ufficiali?",
+     "value": "Il sito **pluginista.it**, questo server Discord e le email **@pluginista.it**. L'elenco completo è nella pagina **Canali ufficiali** del sito."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 8 di 11"
+   }
+  },
+  {
+   "color": 15779402,
+   "title": "⚖️ 9 · Segnalazioni, sanzioni e ricorsi",
+   "fields": [
+    {
+     "name": "❔ Come segnalo un profilo o un contenuto?",
+     "value": "Dalla pagina del profilo usa **Segnala**, scegli il contenuto e spiega il problema in modo preciso."
+    },
+    {
+     "name": "❔ Cosa succede dopo?",
+     "value": "Lo staff esamina la segnalazione e può chiedere una modifica, nascondere un contenuto, mettere in pausa un'inserzione o limitare un account."
+    },
+    {
+     "name": "❔ Che sanzioni esistono?",
+     "value": "Avvertimento, sospensione a tempo o ban. Il motivo ti viene sempre comunicato."
+    },
+    {
+     "name": "❔ Posso contestare una sanzione?",
+     "value": "Sì, con un **ricorso entro 30 giorni** dalla pagina di accesso o dalla dashboard. Lo decide un amministratore diverso da chi ha sanzionato."
+    },
+    {
+     "name": "❔ Sono stato sanzionato su Discord",
+     "value": "Apri un ticket in <#1579494773155430480> spiegando cosa è successo."
+    },
+    {
+     "name": "❔ Ho trovato un problema di sicurezza nel sito",
+     "value": "Segui la pagina **Sicurezza** del sito e non inviare dati personali di altri."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 9 di 11"
+   }
+  },
+  {
+   "color": 5793266,
+   "title": "💬 10 · Il server Discord",
+   "fields": [
+    {
+     "name": "❔ Da dove comincio?",
+     "value": "Leggi <#1579490142220066989> e le <#1579490423276310690>. Le novità ufficiali sono in <#1579490142220066990>."
+    },
+    {
+     "name": "❔ Come cerco un professionista qui?",
+     "value": "Apri un post in <#1579494884862066770> seguendo il modello fissato, con il tag **Pluginner** o **Developer**. Quando hai trovato, aggiungi **✅ Trovato**."
+    },
+    {
+     "name": "❔ Come offro i miei servizi qui?",
+     "value": "Apri un post in <#1579494904965632191> con il tag **Pluginner** o **Developer**, seguendo il modello fissato."
+    },
+    {
+     "name": "❔ Perché posso pubblicare un post ogni 2 ore?",
+     "value": "Per evitare spam e dare spazio a tutti."
+    },
+    {
+     "name": "❔ Dove posso chiacchierare?",
+     "value": "In <#1579490142698209391>."
+    },
+    {
+     "name": "❔ Perché non posso scrivere in alcuni canali?",
+     "value": "Sono canali informativi: li aggiorna solo lo staff."
+    },
+    {
+     "name": "❔ Come divento moderatore?",
+     "value": "Lo staff è scelto dagli amministratori. Se cerchiamo moderatori, lo annunciamo in <#1579490142220066990>."
+    },
+    {
+     "name": "❔ Posso invitare altre persone?",
+     "value": "Sì, usa il pulsante **Invita** del server."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 10 di 11"
+   }
+  },
+  {
+   "color": 1149519,
+   "title": "📮 11 · Contatti e supporto",
+   "fields": [
+    {
+     "name": "❔ Non ho trovato la mia risposta",
+     "value": "Apri un ticket in <#1579494773155430480>: si crea un canale privato che vedete solo tu e lo staff."
+    },
+    {
+     "name": "❔ Posso scrivere un'email?",
+     "value": "Sì: **support@pluginista.it** per il supporto, **privacy@pluginista.it** per i dati personali."
+    },
+    {
+     "name": "❔ Cosa scrivo nel ticket?",
+     "value": "Il problema in un unico messaggio, il tuo nome utente sul sito ed eventuali screenshot. Mai password o codici."
+    },
+    {
+     "name": "❔ Quanto ci mette lo staff a rispondere?",
+     "value": "Rispondiamo appena possibile. Non aprire più ticket per lo stesso problema."
+    }
+   ],
+   "footer": {
+    "text": "Wiki Pluginista · capitolo 11 di 11"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "emoji": "🧩",
+   "label": "1. Pluginista in breve"
+  },
+  {
+   "emoji": "👤",
+   "label": "2. Account e registrazione"
+  },
+  {
+   "emoji": "🔐",
+   "label": "3. Sicurezza dell'account"
+  },
+  {
+   "emoji": "🔎",
+   "label": "4. Cercare un professionista"
+  },
+  {
+   "emoji": "🛠️",
+   "label": "5. Offrire i tuoi servizi"
+  },
+  {
+   "emoji": "⛏️",
+   "label": "6. Verifica Minecraft"
+  },
+  {
+   "emoji": "🤝",
+   "label": "7. Collaborazioni e recensioni"
+  },
+  {
+   "emoji": "💶",
+   "label": "8. Pagamenti e truffe"
+  },
+  {
+   "emoji": "⚖️",
+   "label": "9. Segnalazioni, sanzioni e ricorsi"
+  },
+  {
+   "emoji": "💬",
+   "label": "10. Il server Discord"
+  },
+  {
+   "emoji": "📮",
+   "label": "11. Contatti e supporto"
+  }
+ ]
+};
 const GUILD = '1579490141641113661';
-const CH = { wiki:'1579494788233691277', ticket:'1579494773155430480', staff:'1579494802402058250', cerco:'1579494884862066770', offro:'1579494904965632191', verifica:'1579490142220066991', regole:'1579490423276310690', annunci:'1579490142220066990' };
+const CH = { benvenuto:'1579490142220066989', wiki:'1579494788233691277', ticket:'1579494773155430480', staff:'1579494802402058250', cerco:'1579494884862066770', offro:'1579494904965632191', verifica:'1579490142220066991', regole:'1579490423276310690', annunci:'1579490142220066990' };
 const STAFF_ROLE_NAMES = ['Admin','Moderatori'];
 const IMG = 'https://raw.githubusercontent.com/XxTh3CreepxX/XxTh3CreepxX/2f3bfefb907a79fab9176849c8ef3c1f0ac45035/discord-assets/';
 const ICON = IMG+'icon512.png';
@@ -283,12 +734,85 @@ async function setup(env){
   return out.join('\n');
 }
 
+// ---------- Gateway: presenza online + benvenuto ----------
+const GW_URL='https://gateway.discord.gg/?v=10&encoding=json';
+const INTENTS=1|2; // GUILDS + GUILD_MEMBERS (Server Members Intent attivo nel Developer Portal)
+const PRESENCE={since:null,afk:false,status:'online',activities:[{name:'Pluginista',type:3}]};
+function welcomeMessage(m){
+  const u=m.user;
+  const avatar=u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id)>>22n)%6n)}.png`;
+  return {content:`<@${u.id}>`,allowed_mentions:{users:[u.id]},embeds:[{color:GREEN,author:AUTHOR,
+    title:`👋 Benvenuto su Pluginista, ${cut(clean(u.global_name||u.username),60)}!`,
+    description:`Leggi le <#${CH.regole}>, trova risposte in <#${CH.wiki}> e per aiuto apri un ticket in <#${CH.ticket}>.`,
+    thumbnail:{url:avatar},footer:FOOT('benvenuto')}]};
+}
+export class Gateway extends DurableObject {
+  constructor(state,env){super(state,env);this.state=state;this.env=env;this.ws=null;this.hb=null;this.acked=true;this.lastAck=0;this.seq=null;this.session=null;this.resumeUrl=null;this.connecting=false;}
+  async fetch(req){await this.ensure();return new Response(JSON.stringify({connesso:!!this.ws,ultimoBattito:this.lastAck?new Date(this.lastAck).toISOString():null}),{headers:{'Content-Type':'application/json'}});}
+  async alarm(){await this.ensure();}
+  async ensure(){
+    await this.state.storage.setAlarm(Date.now()+60000);
+    const stale=this.ws&&this.lastAck&&Date.now()-this.lastAck>150000;
+    if(stale){try{this.ws.close(4000,'stale')}catch{}this.ws=null;}
+    if(!this.ws&&!this.connecting)await this.connect();
+  }
+  async connect(){
+    this.connecting=true;
+    try{
+      if(!this.session){const s=await this.state.storage.get(['session','seq','resumeUrl']);this.session=s.get('session')||null;this.seq=s.get('seq')??null;this.resumeUrl=s.get('resumeUrl')||null;}
+      const base=this.session&&this.resumeUrl?this.resumeUrl.replace('wss://','https://')+'/?v=10&encoding=json':GW_URL;
+      const r=await fetch(base,{headers:{Upgrade:'websocket'}});
+      const ws=r.webSocket;if(!ws)throw new Error('upgrade fallito '+r.status);
+      ws.accept();this.ws=ws;this.lastAck=Date.now();
+      ws.addEventListener('message',e=>this.onMsg(e.data).catch(err=>console.log('gw msg',String(err))));
+      ws.addEventListener('close',e=>{console.log('gw close',e.code);if(this.ws===ws)this.drop(e.code);});
+      ws.addEventListener('error',()=>{if(this.ws===ws)this.drop(0);});
+    }catch(e){console.log('gw connect',String(e));this.ws=null;}
+    finally{this.connecting=false;}
+  }
+  drop(code){
+    clearInterval(this.hb);this.hb=null;this.ws=null;
+    if([4004,4010,4011,4012,4013,4014].includes(code)){console.log('gw chiusura definitiva',code);return;}
+    if([4007,4009].includes(code))this.forget();
+    setTimeout(()=>this.ensure().catch(()=>{}),5000);
+  }
+  forget(){this.session=null;this.seq=null;this.resumeUrl=null;this.state.storage.delete(['session','seq','resumeUrl']);}
+  send(o){try{this.ws&&this.ws.send(JSON.stringify(o));}catch{}}
+  async onMsg(raw){
+    const p=JSON.parse(raw);
+    if(p.s!=null){this.seq=p.s;}
+    if(p.op===10){
+      clearInterval(this.hb);this.acked=true;
+      this.hb=setInterval(()=>{if(!this.acked){try{this.ws.close(4000,'no ack')}catch{}return;}this.acked=false;this.send({op:1,d:this.seq});},p.d.heartbeat_interval);
+      if(this.session)this.send({op:6,d:{token:this.env.BOT_TOKEN,session_id:this.session,seq:this.seq}});
+      else this.send({op:2,d:{token:this.env.BOT_TOKEN,intents:INTENTS,properties:{os:'linux',browser:'pluginista',device:'pluginista'},presence:PRESENCE}});
+    }else if(p.op===11){this.acked=true;this.lastAck=Date.now();this.state.storage.put('seq',this.seq);}
+    else if(p.op===1){this.send({op:1,d:this.seq});}
+    else if(p.op===7){try{this.ws.close(4000,'reconnect')}catch{}}
+    else if(p.op===9){if(!p.d)this.forget();setTimeout(()=>{try{this.ws&&this.ws.close(4000,'invalid')}catch{}},2000);}
+    else if(p.op===0){
+      if(p.t==='READY'){this.session=p.d.session_id;this.resumeUrl=p.d.resume_gateway_url;await this.state.storage.put({session:this.session,resumeUrl:this.resumeUrl,seq:this.seq});}
+      else if(p.t==='RESUMED'){this.send({op:3,d:PRESENCE});}
+      else if(p.t==='GUILD_MEMBER_ADD'&&p.d.guild_id===GUILD&&!p.d.user?.bot){
+        const r=await bot(this.env,`/channels/${CH.benvenuto}/messages`,'POST',welcomeMessage(p.d));
+        if(!r.ok)console.log('benvenuto',r.status,(await r.text()).slice(0,200));
+      }
+    }
+  }
+}
+const gateway=env=>env.GATEWAY.get(env.GATEWAY.idFromName('pluginista'));
+
 export default {
   async fetch(req,env,ctx){
     const url=new URL(req.url);
     if(req.method==='GET'&&url.pathname==='/setup'){
       if(!env.SETUP_KEY||url.searchParams.get('key')!==env.SETUP_KEY)return new Response('Chiave non valida',{status:403});
       return new Response(await setup(env),{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+    if(req.method==='GET'&&url.pathname==='/gateway'){
+      if(!env.SETUP_KEY||url.searchParams.get('key')!==env.SETUP_KEY)return new Response('Chiave non valida',{status:403});
+      if(!env.GATEWAY)return new Response('Manca il binding Durable Object GATEWAY',{status:500});
+      return gateway(env).fetch('https://gateway/stato');
     }
     if(req.method!=='POST')return new Response('Pluginista bot attivo');
     const body=await req.text();
@@ -303,5 +827,6 @@ export default {
       if(it.type===5)return await onModal(it,env);
     }catch(e){console.log('errore',String(e));return reply({content:'Si è verificato un errore. Riprova tra poco o apri un ticket.'});}
     return reply({content:'Interazione non supportata.'});
-  }
+  },
+  async scheduled(ev,env,ctx){if(env.GATEWAY)ctx.waitUntil(gateway(env).fetch('https://gateway/stato'));}
 };
