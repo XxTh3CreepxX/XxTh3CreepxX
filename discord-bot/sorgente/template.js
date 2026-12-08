@@ -296,7 +296,7 @@ async function setup(env){
 // ---------- Gateway: presenza online + benvenuto ----------
 const GW_URL='https://gateway.discord.gg/?v=10&encoding=json';
 const INTENTS=1|2; // GUILDS + GUILD_MEMBERS (Server Members Intent attivo nel Developer Portal)
-const PRESENCE={since:null,afk:false,status:'online',activities:[{name:'Pluginista',type:3}]};
+const PRESENCE={since:null,afk:false,status:'online',activities:[{name:'https://pluginista.it',type:3}]};
 function welcomeMessage(m){
   const u=m.user;
   const avatar=u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id)>>22n)%6n)}.png`;
